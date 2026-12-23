@@ -330,6 +330,7 @@ body.touch .ammo,body.touch #wpnLbl{display:none}
 </div>
 
 <script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -1257,62 +1258,65 @@ const C = {
   skin:flat(0xeab58c), hair:flat(0x6b3f22), cap:flat(0xa8303f), bag:flat(0x70452f), bagDk:flat(0x573422),
   eye:flat(0x2a1d16), button:flat(0x3a3f4a,.5)
 };
+// Proporsi manusia ±1,8 m (kepala ≈ 1/7,5 tinggi badan): kaki 0,9 m, badan 0,55 m, kepala 0,23 m
 const torso = new THREE.Group(); player.add(torso);
 const B = (w,h,d,mat,x,y,z,parent) => part(new THREE.BoxGeometry(w,h,d), mat, x,y,z, parent||torso);
 // badan & jaket
-B(.62,.6,.38, C.jacket, 0,1.33,0);
-B(.66,.2,.42, C.jacketDk, 0,1.0,0);            // ujung jaket
-B(.58,.12,.36, C.jacket, 0,.86,0);             // pinggul
-B(.03,.66,.02, C.jacketDk, 0,1.28,-.2);        // resleting
-B(.46,.16,.42, C.jacket, 0,1.69,0);            // kerah tinggi
-B(.05,.05,.02, C.button, -.13,1.72,-.215); B(.05,.05,.02, C.button, .13,1.72,-.215);
-// kepala
-B(.18,.1,.18, C.skin, 0,1.79,0);               // leher
-const head = new THREE.Group(); head.position.set(0,1.98,0); torso.add(head);
+B(.42,.5,.25, C.jacket, 0,1.24,0);
+B(.44,.13,.27, C.jacketDk, 0,.96,0);           // ujung jaket
+B(.02,.5,.02, C.jacketDk, 0,1.22,-.13);        // resleting
+B(.3,.09,.27, C.jacket, 0,1.52,0);             // kerah tinggi
+B(.03,.03,.02, C.button, -.09,1.53,-.14); B(.03,.03,.02, C.button, .09,1.53,-.14);
+B(.09,.07,.09, C.skin, 0,1.585,0);             // leher
+// kepala (model kepala lama, diperkecil ke ukuran manusia)
+const head = new THREE.Group(); head.position.set(0,1.69,0); head.scale.setScalar(.52); torso.add(head);
 B(.44,.42,.42, C.skin, 0,0,0, head);
 B(.06,.12,.1, C.skin, -.245,-.01,.02, head); B(.06,.12,.1, C.skin, .245,-.01,.02, head); // telinga
 B(.07,.07,.02, C.eye, -.1,.03,-.215, head); B(.07,.07,.02, C.eye, .1,.03,-.215, head);   // mata
 B(.12,.035,.02, C.hair, -.1,.1,-.215, head); B(.12,.035,.02, C.hair, .1,.1,-.215, head); // alis
 B(.07,.12,.06, C.skin, 0,-.04,-.23, head);    // hidung
 B(.1,.025,.02, flat(0x9a5a48), 0,-.13,-.215, head); // mulut
-// rambut
 B(.46,.12,.44, C.hair, 0,.18,.01, head);
-B(.46,.3,.1, C.hair, 0,.02,.19, head);         // belakang
+B(.46,.3,.1, C.hair, 0,.02,.19, head);
 B(.06,.18,.2, C.hair, -.23,.06,.06, head); B(.06,.18,.2, C.hair, .23,.06,.06, head);
-B(.2,.08,.04, C.hair, -.06,.13,-.215, head);   // poni terlihat dari lubang topi
-// topi dipakai terbalik: lidah topi di belakang
-B(.5,.16,.48, C.cap, 0,.26,.01, head);
+B(.2,.08,.04, C.hair, -.06,.13,-.215, head);
+B(.5,.16,.48, C.cap, 0,.26,.01, head);         // topi terbalik
 B(.4,.06,.44, C.cap, 0,.36,.02, head);
-B(.36,.035,.26, C.cap, 0,.2,.34, head);        // lidah topi
-B(.2,.05,.02, C.jacketDk, 0,.2,-.23, head);   // tali pengatur di dahi
-// ransel
-B(.46,.52,.2, C.bag, 0,1.3,.3);
-B(.48,.16,.23, C.bagDk, 0,1.53,.3);            // tutup
-B(.32,.2,.07, C.bagDk, 0,1.16,.43);            // kantong
-B(.05,.1,.02, C.bag, -.09,1.42,.43); B(.05,.1,.02, C.bag, .09,1.42,.43); // gesper
-B(.08,.04,.32, C.bag, -.2,1.66,.02); B(.08,.04,.32, C.bag, .2,1.66,.02); // tali di bahu
-B(.07,.6,.03, C.bag, -.2,1.36,-.205); B(.07,.6,.03, C.bag, .2,1.36,-.205); // tali depan
-// kaki: jins + sepatu bot
+B(.36,.035,.26, C.cap, 0,.2,.34, head);
+B(.2,.05,.02, C.jacketDk, 0,.2,-.23, head);
+// ransel (±35 liter)
+B(.34,.42,.16, C.bag, 0,1.23,.2);
+B(.35,.12,.18, C.bagDk, 0,1.41,.2);            // tutup
+B(.24,.15,.05, C.bagDk, 0,1.1,.3);             // kantong
+B(.035,.07,.02, C.bag, -.07,1.32,.29); B(.035,.07,.02, C.bag, .07,1.32,.29);
+B(.05,.03,.22, C.bag, -.13,1.5,.03); B(.05,.03,.22, C.bag, .13,1.5,.03);       // tali di bahu
+B(.05,.46,.02, C.bag, -.13,1.26,-.135); B(.05,.46,.02, C.bag, .13,1.26,-.135); // tali depan
+// kaki: jins + sepatu bot (pinggul di 0,9 m)
 function leg(x){
-  const g = new THREE.Group(); g.position.set(x,.92,0); player.add(g);
-  B(.25,.62,.27, C.jeans, 0,-.31,0, g);
-  B(.28,.24,.32, C.boot, 0,-.72,-.02, g);
-  B(.29,.06,.38, C.sole, 0,-.89,-.04, g);
+  const g = new THREE.Group(); g.position.set(x,.9,0); player.add(g);
+  B(.17,.7,.19, C.jeans, 0,-.35,0, g);
+  B(.18,.19,.26, C.boot, 0,-.76,-.03, g);
+  B(.19,.04,.29, C.sole, 0,-.88,-.04, g);
   return g;
 }
-const pLegL = leg(-.16), pLegR = leg(.16);
-// lengan: jaket + manset + tangan
+const pLegL = leg(-.1), pLegR = leg(.1);
+// lengan: bahu di 1,46 m, panjang sampai ujung tangan ±0,68 m
 function arm(x){
-  const g = new THREE.Group(); g.position.set(x,1.58,0); torso.add(g);
-  B(.2,.56,.21, C.jacket, 0,-.28,0, g);
-  B(.22,.08,.23, C.jacketDk, 0,-.58,0, g);
-  B(.14,.14,.12, C.skin, 0,-.69,0, g);
+  const g = new THREE.Group(); g.position.set(x,1.46,0); torso.add(g);
+  B(.12,.54,.13, C.jacket, 0,-.27,0, g);
+  B(.13,.06,.14, C.jacketDk, 0,-.56,0, g);
+  B(.09,.1,.08, C.skin, 0,-.64,0, g);
   return g;
 }
-const pArmR = arm(.42), pArmL = arm(-.42);
-pArmR.rotation.x = Math.PI/2.2; pArmL.rotation.set(Math.PI/2.3,0,.62);
+const pArmR = arm(.27), pArmL = arm(-.27);
+const ARM_R0 = [Math.PI/2.15, 0, -.18], ARM_L0 = [Math.PI/2.2, 0, .68];
+function holdPose(){ pArmR.rotation.set(...ARM_R0); pArmL.rotation.set(...ARM_L0); }
+holdPose();
+// karakter kotak di atas hanya cadangan bila model GLB gagal dimuat
+const boxParts = []; player.traverse(o => { if(o.isMesh) boxParts.push(o); });
 const pDarkGun = flat(0x2a2d31,.6);
-const gun = new THREE.Group(); gun.position.set(.27,1.5,-.32); torso.add(gun);
+const GUN_Y = 1.36;
+const gun = new THREE.Group(); gun.position.set(.12,GUN_Y,-.28); gun.scale.setScalar(.75); torso.add(gun);
 const wood = flat(0x8a5530,.8), steel = flat(0x4a4f55,.4);
 function gunModel(build, muzzleZ, muzzleY){
   const g = new THREE.Group(); gun.add(g);
@@ -1371,6 +1375,150 @@ const WEAPONS = [
 ];
 const torch = new THREE.SpotLight(0xfff1d6, 1.4, 34, .42, .5, 1.6);
 torch.position.set(0,0,0); gun.add(torch); gun.add(torch.target); torch.target.position.set(0,-.2,-10);
+
+/* ---------- karakter utama: penyintas.glb ----------
+   Klip kaki & badan diputar AnimationMixer (Idle, Walk, Run, Jump, Victory).
+   Kedua lengan dihitung tiap frame (IK dua ruas) supaya tangan selalu menempel ke senjata.
+   Semua tulang punya rotasi diam nol, jadi rotasi bisa ditulis langsung dalam sumbu karakter:
+   +Z depan, +Y atas, +X kiri karakter. */
+const HERO = {on:false, w:{Idle:1,Walk:0,Run:0,Jump:0,Victory:0}, phase:0, yaw:0, air:0, aimT:0};
+// titik pegangan di ruang model senjata: [tangan kanan, tangan kiri, magasin], dan posisi senjata di badan
+const GRIPS = [
+  {r:[0,-.07,-.30], l:[-.03,-.12,-.32], m:[0,-.2,-.3],  at:[.05,1.44,-.24], ads:[.02,1.5,-.27]},
+  {r:[0,-.10,-.08], l:[0,-.07,-.50],    m:[0,-.26,-.34], at:[.12,1.36,-.22], ads:[.08,1.45,-.20]},
+  {r:[0,-.09,-.02], l:[0,-.09,-.52],    m:[0,-.07,-.14], at:[.12,1.36,-.22], ads:[.08,1.45,-.20]}
+];
+const heroRoot = new THREE.Group(); heroRoot.rotation.y = Math.PI; player.add(heroRoot);
+const V3 = (x,y,z) => new THREE.Vector3(x,y,z), Q4 = () => new THREE.Quaternion();
+const AX = V3(1,0,0), AY = V3(0,1,0), AZ = V3(0,0,1);
+function loadHero(buf){
+  // pakai <img> biasa untuk tekstur, bukan ImageBitmap (yang mem-fetch blob: dan bisa diblokir)
+  const cib = window.createImageBitmap; try{ window.createImageBitmap = undefined; }catch(e){}
+  new THREE.GLTFLoader().parse(buf, '', g => {
+    const bones = {}; let mesh = null;
+    g.scene.traverse(o => { if(o.isBone) bones[o.name] = o; if(o.isSkinnedMesh) mesh = o; });
+    mesh.castShadow = true; mesh.frustumCulled = false;
+    if(mesh.material.map) mesh.material.map.encoding = THREE.LinearEncoding;   // sama dengan warna lain di game ini
+    heroRoot.add(g.scene);
+    HERO.bones = bones; HERO.rest = {};
+    g.scene.updateMatrixWorld(true);
+    const inv = g.scene.matrixWorld.clone().invert();
+    for(const k in bones) HERO.rest[k] = V3().setFromMatrixPosition(bones[k].matrixWorld).applyMatrix4(inv);
+    HERO.mixer = new THREE.AnimationMixer(g.scene); HERO.act = {};
+    for(const k in HERO.w){ const a = HERO.mixer.clipAction(THREE.AnimationClip.findByName(g.animations, k)); a.play(); a.setEffectiveWeight(HERO.w[k]); HERO.act[k] = a; }
+    for(const m of boxParts) m.visible = false;
+    HERO.on = true;
+  }, e => console.warn('Model karakter gagal dibaca', e));
+  window.createImageBitmap = cib;
+}
+// GLB disimpan sebagai base64 di JSON: file .glb mentah tidak dikirim ke pengunjung tautan publik
+fetch('penyintas.json').then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => { const b = atob(j.data), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i); loadHero(u.buffer); })
+  .catch(e => console.warn('Model karakter gagal dimuat, pakai karakter kotak', e));
+
+const _m1 = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _h = V3(), _c = V3();
+function frameOf(m, d, h){   // basis ortonormal dari arah d & acuan h
+  _h.copy(h).addScaledVector(d, -h.dot(d)).normalize(); _c.crossVectors(d, _h); return m.makeBasis(d, _h, _c);
+}
+function alignQ(d0, h0, d1, h1){ frameOf(_m1, d1, h1); frameOf(_m2, d0, h0); return Q4().setFromRotationMatrix(_m1.multiply(_m2.transpose())); }
+const heroInv = new THREE.Matrix4(), heroQ = Q4();
+const toHero = (obj, v) => obj.localToWorld(v).applyMatrix4(heroInv);
+function boneQ(b){ return b.getWorldQuaternion(Q4()).premultiply(heroQ); }   // rotasi tulang di ruang karakter
+function armIK(side, wrist, pole, handDir, thumb, curl){
+  const B = HERO.bones, R = HERO.rest, k = side === 'Left' ? 1 : -1;
+  const u = B[side+'UpperArm'], l = B[side+'LowerArm'], hn = B[side+'Hand'], fg = B[side+'Fingers'];
+  const d1 = R[side+'LowerArm'].clone().sub(R[side+'UpperArm']), d2 = R[side+'Hand'].clone().sub(R[side+'LowerArm']), d3 = R[side+'Fingers'].clone().sub(R[side+'Hand']);
+  const L1 = d1.length(), L2 = d2.length(); d1.normalize(); d2.normalize(); d3.normalize();
+  const a = V3().setFromMatrixPosition(u.matrixWorld).applyMatrix4(heroInv);
+  const v = wrist.clone().sub(a); const D = Math.min(v.length(), (L1+L2)*.995); v.normalize();
+  const x = (L1*L1 - L2*L2 + D*D)/(2*D), y = Math.sqrt(Math.max(0, L1*L1 - x*x));
+  const p = pole.clone().addScaledVector(v, -pole.dot(v)).normalize();
+  const el = a.clone().addScaledVector(v, x).addScaledVector(p, y), w = a.clone().addScaledVector(v, D);
+  const hinge = p.clone().cross(v);
+  const qu = alignQ(d1, d1.clone().cross(AZ), el.clone().sub(a).normalize(), hinge);
+  const ql = alignQ(d2, d2.clone().cross(AZ), w.clone().sub(el).normalize(), hinge);
+  const qh = alignQ(d3, AZ, handDir.clone().normalize(), thumb);
+  u.quaternion.copy(boneQ(u.parent).invert().multiply(qu));
+  l.quaternion.copy(qu.clone().invert().multiply(ql));
+  hn.quaternion.copy(ql.clone().invert().multiply(qh));
+  const palm = d3.clone().cross(AZ).multiplyScalar(k);
+  fg.quaternion.setFromAxisAngle(d3.clone().cross(palm).normalize(), curl);
+}
+const turn = (name, ax, ang) => { HERO.bones[name].quaternion.premultiply(Q4().setFromAxisAngle(ax, ang)); };
+const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+function gunAnchor(){   // posisi senjata: panggul -> bidik
+  if(!HERO.on) return [.12, GUN_Y, -.28];
+  const g = GRIPS[S.wpn]; return g.at.map((v,i) => lerp(v, g.ads[i], S.ads));
+}
+/* dipanggil tiap frame setelah posisi pemain & senjata diatur */
+function updateHero(dt, mode, sprinting){
+  if(!HERO.on) return;
+  const H = HERO, A = H.act;
+  // ---- pilih klip ----
+  const v = Math.hypot(S.vel.x, S.vel.z), ground = S.grounded;
+  let fwdV = 0, sideV = 0;
+  if(mode === 'play'){ const sy = Math.sin(S.yaw), cy = Math.cos(S.yaw); fwdV = -S.vel.x*sy - S.vel.z*cy; sideV = S.vel.x*cy - S.vel.z*sy; }
+  H.air = lerp(H.air, mode === 'play' && !ground ? 1 : 0, Math.min(1, dt*(ground ? 14 : 18)));
+  const mv = mode === 'play' ? clamp(v/1.6, 0, 1) : 0, run = clamp((v-3.2)/1.6, 0, 1), win = mode === 'win' ? 1 : 0;
+  const T = {Victory:win, Jump:H.air*(1-win)}; const g = (1-win)*(1-H.air);
+  T.Idle = g*(1-mv); T.Walk = g*mv*(1-run); T.Run = g*mv*run;
+  for(const k in A){ A[k].enabled = true; A[k].setEffectiveWeight(T[k]); }
+  // jalan mundur = klip diputar terbalik; menyamping = panggul diputar ke arah gerak
+  const back = fwdV < -.3 && fwdV < -Math.abs(sideV)*.25 ? -1 : 1;
+  const stride = lerp(1.75, lerp(2.5, 3.5, clamp((v-5)/3.4, 0, 1)), run);
+  if(ground) H.phase = (H.phase + back*v*dt/stride + 1) % 1;
+  A.Walk.time = H.phase*A.Walk.getClip().duration; A.Run.time = H.phase*A.Run.getClip().duration;
+  A.Idle.time = (A.Idle.time + dt) % A.Idle.getClip().duration;
+  A.Victory.time = win ? ((S.winT*6/(Math.PI*2)) % 1)*A.Victory.getClip().duration : 0;
+  A.Jump.time = clamp(lerp(.30, .74, (JUMP_V - S.vy)/(JUMP_V*2)), .30, .74)*A.Jump.getClip().duration;
+  H.mixer.update(0);
+  const B = H.bones;
+  if(S.landT > 0 && mode === 'play'){   // menekuk lutut saat mendarat
+    const c = Math.sin(Math.min(1, S.landT/.18)*Math.PI)*.5;
+    for(const s of ['Left','Right']){ turn(s+'UpperLeg', AX, -c); turn(s+'LowerLeg', AX, c*2); turn(s+'Foot', AX, -c); }
+    B.Hips.position.y -= .83*(1 - Math.cos(c));
+  }
+  if(win){ heroRoot.updateMatrixWorld(true); return; }
+  // ---- badan ----
+  let ly = 0;
+  if(mode === 'play' && v > .6){ ly = Math.atan2(-sideV*back, Math.abs(fwdV) < .3 && back > 0 ? .35 : fwdV*back); ly = clamp(ly, -1.15, 1.15); }
+  H.yaw += wrapA(ly - H.yaw)*Math.min(1, dt*10);
+  const blade = S.wpn === 0 ? -.12 : -.42;       // bahu kiri maju saat memegang senjata panjang
+  turn('Hips', AY, H.yaw);
+  // dada: buang ayunan klip, hadapkan ke arah bidik
+  const chestYaw = blade - H.yaw, lean = -S.pitch*.35 + (sprinting ? .12 : 0);
+  B.Spine.quaternion.slerp(Q4(), .6); B.Chest.quaternion.slerp(Q4(), .6);
+  turn('Spine', AY, chestYaw*.5); turn('Chest', AY, chestYaw*.5); turn('Chest', AX, lean);
+  B.Neck.quaternion.identity(); B.Head.quaternion.identity();
+  player.updateMatrixWorld(true);   // termasuk senjata: induk dulu, baru tulang
+  heroInv.copy(heroRoot.matrixWorld).invert(); heroRoot.getWorldQuaternion(heroQ).invert();
+  // kepala selalu melihat ke arah bidik
+  const look = Q4().setFromAxisAngle(AX, -S.pitch*.8);
+  const nq = boneQ(B.Chest).slerp(look, .5);
+  B.Neck.quaternion.copy(boneQ(B.Chest).invert().multiply(nq)); B.Head.quaternion.copy(nq.clone().invert().multiply(look));
+  // ---- lengan ke senjata ----
+  const G = GRIPS[S.wpn], model = gunModels[S.wpn];
+  const dirOf = (x,y,z) => { const a = toHero(model, V3(0,0,0)); return toHero(model, V3(x,y,z)).sub(a).normalize(); };
+  const f = dirOf(0,0,-1), up2 = dirOf(0,1,0), left = dirOf(-1,0,0);
+  const HAND = .085;   // pergelangan -> telapak
+  const rDir = f.clone().addScaledVector(up2, -.35).normalize();
+  const rP = toHero(model, V3(...G.r)).addScaledVector(rDir, -HAND).addScaledVector(left, -.02);
+  armIK('Right', rP, V3(-.75,-1,-.25), rDir, up2.clone().addScaledVector(f, .3), 1.25);
+  // tangan kiri: pegangan depan; saat isi ulang turun ambil magasin di pinggang lalu kembali
+  const lHold = toHero(model, V3(...G.l));
+  if(S.wpn === 2 && model.userData.extra.pump) lHold.addScaledVector(f, -(model.userData.extra.pump.position.z + .6)*.75);
+  const lp = lHold.clone(), w = curW();
+  if(S.reload > 0){
+    const t = 1 - S.reload/w.reload, mag = toHero(model, V3(...G.m)), hip = B.Hips.position.clone().add(V3(.2,.06,.14));
+    const seg = (a,b) => { const k = clamp((t-a)/(b-a),0,1); return k*k*(3-2*k); };
+    lp.lerp(mag, seg(0,.15)).lerp(hip, seg(.2,.42)).lerp(mag, seg(.5,.74)).lerp(lHold, seg(.8,1));
+  }
+  const lDir = f.clone().addScaledVector(left, -.55).addScaledVector(up2, S.wpn ? .1 : -.2).normalize();
+  lp.addScaledVector(lDir, -HAND);
+  const lThumb = S.wpn ? left.clone().addScaledVector(up2, .5) : up2;
+  if(S.wpn) lp.addScaledVector(up2, -.025);
+  armIK('Left', lp, V3(.6,-1,-.1), lDir, lThumb, S.wpn ? .95 : 1.2);
+}
 
 /* ---------- state ---------- */
 const S = {
@@ -1454,9 +1602,10 @@ const sfx = {
 
 /* ---------- zombie ---------- */
 const TYPES = {
-  walker:{hp:75,  speed:2.3, scale:1,   skin:0x7d8f62, cloth:0x4a3f36, dmg:12, score:100, r:.45, name:'Pejalan'},
-  runner:{hp:45,  speed:5.0, scale:.92, skin:0x9a9a6a, cloth:0x33424d, dmg:8,  score:150, r:.4,  name:'Pelari'},
-  tank:  {hp:420, speed:1.6, scale:1.65,skin:0x6f6a58, cloth:0x5a2a22, dmg:28, score:500, r:.5,  name:'Raksasa'}
+  // tinggi: pejalan ±1,75 m, pelari ±1,68 m (kurus), raksasa ±2,6 m (kekar)
+  walker:{hp:75,  speed:2.3, scale:1,    wide:1,    skin:0x7d8f62, cloth:0x4a3f36, dmg:12, score:100, r:.32, name:'Pejalan'},
+  runner:{hp:45,  speed:5.0, scale:.96,  wide:.88,  skin:0x9a9a6a, cloth:0x33424d, dmg:8,  score:150, r:.3,  name:'Pelari'},
+  tank:  {hp:420, speed:1.6, scale:1.48, wide:1.35, skin:0x6f6a58, cloth:0x5a2a22, dmg:28, score:500, r:.36, name:'Raksasa'}
 };
 const zombies = [];
 const geoCache = {};
@@ -1475,17 +1624,22 @@ function makeZombie(type, x, z){
   z0.mats = [skin, cloth];
   const add = (geo,mat,px,py,pz,parent,head) => { const m = new THREE.Mesh(geo,mat); m.position.set(px,py,pz); m.castShadow = true;
     m.userData = {z:z0, head:!!head}; (parent||g).add(m); z0.parts.push(m); return m; };
-  const wide = type==='tank' ? 1.25 : 1;
-  add(G(.66*wide,.8,.38), cloth, 0,1.2,0);
-  const headG = new THREE.Group(); headG.position.set(0,1.62,0); g.add(headG);
-  add(G(.42,.44,.42), skin, 0,.22,0, headG, true);
-  // mata merah
+  const wide = c.wide;
+  // badan sedikit membungkuk ke depan (+Z = arah hadap zombie)
+  const body = new THREE.Group(); body.position.set(0,.9,0); body.rotation.x = .12; g.add(body);
+  add(G(.4*wide,.56,.24), cloth, 0,.29,0, body);                 // badan 0,9–1,46 m
+  add(G(.38*wide,.12,.22), skin, 0,.04,0, body);                 // pinggang robek
+  const headG = new THREE.Group(); headG.position.set(0,.6,.04); body.add(headG);
+  add(G(.07,.06,.07), skin, 0,0,0, headG);                       // leher
+  add(G(.22,.25,.23), skin, 0,.155,0, headG, true);              // kepala ±1,75 m
+  add(G(.23,.06,.24), cloth, 0,.26,-.01, headG, true);           // rambut kusut
   const eyeMat = new THREE.MeshBasicMaterial({color:0xff3a20});
-  for(const ex of [-.1,.1]){ const e = new THREE.Mesh(G(.07,.05,.02), eyeMat); e.position.set(ex,.27,.215); headG.add(e); }
-  const limbZ = (px,py,len,mat,w) => { const p = new THREE.Group(); p.position.set(px,py,0); g.add(p);
+  for(const ex of [-.05,.05]){ const e = new THREE.Mesh(G(.04,.025,.01), eyeMat); e.position.set(ex,.17,.118); headG.add(e); }
+  const mouth = new THREE.Mesh(G(.08,.03,.01), new THREE.MeshBasicMaterial({color:0x2a0a08})); mouth.position.set(0,.08,.118); headG.add(mouth);
+  const limbZ = (px,py,len,mat,w,parent) => { const p = new THREE.Group(); p.position.set(px,py,0); (parent||g).add(p);
     add(G(w,len,w), mat, 0,-len/2,0, p); return p; };
-  z0.legL = limbZ(-.17,.82,.82,cloth,.24); z0.legR = limbZ(.17,.82,.82,cloth,.24);
-  z0.armL = limbZ(-.42*wide,1.52,.72,skin,.18); z0.armR = limbZ(.42*wide,1.52,.72,skin,.18);
+  z0.legL = limbZ(-.1*wide,.9,.88,cloth,.15*wide); z0.legR = limbZ(.1*wide,.9,.88,cloth,.15*wide);
+  z0.armL = limbZ(-.25*wide,.53,.66,skin,.11*wide,body); z0.armR = limbZ(.25*wide,.53,.66,skin,.11*wide,body);
   z0.head = headG;
   g.scale.setScalar(c.scale);
   scene.add(g); z0.g = g; zombies.push(z0);
@@ -1837,13 +1991,13 @@ function updateVictory(dt){
   player.position.set(S.pos.x, S.pos.y + hop*.35, S.pos.z);
   pArmR.rotation.set(Math.PI*.95 + Math.sin(t*12)*.25, 0, -.25);
   pArmL.rotation.set(Math.PI*.95 + Math.sin(t*12+1.5)*.25, 0, .25);
-  pLegL.rotation.x = -hop*.4; pLegR.rotation.x = -hop*.4;
+  pLegL.rotation.x = -hop*.4; pLegR.rotation.x = -hop*.4; updateHero(dt, 'win');
   torso.position.y = 0; head.rotation.x = -.35;
   player.rotation.y += dt*.6;
   // kamera berputar pelan mengelilingi pemain, sedikit dari bawah supaya langit terlihat
-  const ca = t*.35, r = 6.5;
-  camera.position.set(S.pos.x + Math.cos(ca)*r, S.pos.y + 1.6, S.pos.z + Math.sin(ca)*r);
-  camera.lookAt(S.pos.x, S.pos.y + 4.2, S.pos.z);
+  const ca = t*.35, r = 5.2;
+  camera.position.set(S.pos.x + Math.cos(ca)*r, S.pos.y + 1.2, S.pos.z + Math.sin(ca)*r);
+  camera.lookAt(S.pos.x, S.pos.y + 3.4, S.pos.z);
   if(camera.fov !== 62){ camera.fov = 62; camera.updateProjectionMatrix(); }
   // kembang api: rapat di awal, lalu terus menyala di belakang layar tamat
   S.fwT -= dt;
@@ -1854,7 +2008,7 @@ function updateVictory(dt){
 function continueEndless(){
   $('hud').classList.remove('cele');
   S.endless = true; S.state = 'playing'; gun.visible = true; clearFireworks();
-  pArmL.rotation.set(Math.PI/2.3,0,.62); pArmR.rotation.set(Math.PI/2.2,0,0);
+  holdPose();
   showCard(null); requestLock(); lastMX = null; clock.getDelta();
   S.between = true; S.intermission = 8.5; S.swapPhase = 1;
   banner('MODE TANPA AKHIR', 'Evakuasi ke area berikutnya…', 2.4);
@@ -1868,7 +2022,7 @@ function resetGame(){
     wave:0, toSpawn:0, spawnCd:0, intermission:2.5, between:true, score:0, kills:0, hurt:0, yaw:0, pitch:-.08, recoil:0,
     endless:false, time:0, heads:0, winT:0});
   gun.visible = true; clearFireworks(); $('hud').classList.remove('cele');
-  pArmL.rotation.set(Math.PI/2.3,0,.62); pArmR.rotation.set(Math.PI/2.2,0,0); camera.fov = 70; camera.updateProjectionMatrix();
+  holdPose(); camera.fov = 70; camera.updateProjectionMatrix();
   S.pos.set(0,0,0); S.vel.set(0,0,0); Object.assign(S, {vy:0, grounded:true, coyote:0, jumpBuf:0, landT:0, camY:0});
   NAV.pc = -1; NAV.t = 0; buildFlow(0, 0);
   hud.feed.innerHTML = ''; trigger = false;
@@ -2022,7 +2176,7 @@ function update(dt){
     S.stamina = Math.max(0, S.stamina - 8); sfx.jump();
   }
   S.vy -= GRAVITY*dt; S.pos.y += S.vy*dt;
-  collidePlayer(S.pos, .42, S.pos.y);
+  collidePlayer(S.pos, .32, S.pos.y);
   const floor = floorAt(S.pos.x, S.pos.z, .2, S.pos.y);
   if(S.pos.y <= floor){
     if(!S.grounded && S.vy < -5){ sfx.land(); S.landT = .18; }
@@ -2038,7 +2192,7 @@ function update(dt){
   torso.position.y = Math.abs(Math.cos(S.walk))*.04*Math.min(1,v/3) - S.landT*.4;
   head.rotation.x = S.pitch*.35;
   // senjata mengikuti pitch
-  gun.rotation.x = S.pitch*.85 + S.recoil*2; pArmR.rotation.x = Math.PI/2.2 + S.pitch*.85; pArmL.rotation.x = Math.PI/2.3 + S.pitch*.85;
+  gun.rotation.x = S.pitch*.85 + S.recoil*2; pArmR.rotation.x = ARM_R0[0] + S.pitch*.85; pArmL.rotation.x = ARM_L0[0] + S.pitch*.85;
   if(canSprint){ gun.rotation.x -= .5; }
 
   // ---- senjata ----
@@ -2049,12 +2203,17 @@ function update(dt){
   if(S.switchT > 0){ S.switchT -= dt; }
   else if((w.auto ? firing : trigger) && S.fireCd <= 0 && !canSprint) shoot();
   // animasi ganti senjata & pompa shotgun
-  gun.position.y = 1.5 - Math.max(0, S.switchT)*.9;
+  const ga = gunAnchor(), rl = S.reload > 0 ? Math.sin(clamp(1 - S.reload/w.reload, 0, 1)*Math.PI) : 0;
+  gun.position.set(ga[0], ga[1] - Math.max(0, S.switchT)*.7, ga[2]);
+  gun.rotation.z = 0;
+  if(HERO.on && rl > 0){ const k = Math.min(1, rl*1.8); gun.rotation.x += .22*k; gun.rotation.z = -.3*k; gun.position.y -= .05*k; }
   gun.rotation.x -= Math.max(0, S.switchT)*2;
   const pump = gunModels[2].userData.extra.pump;
   if(pump) pump.position.z = -.6 + (S.wpn === 2 && S.fireCd > .25 && S.fireCd < .6 ? .14 : 0);
   if(flashT > 0){ flashT -= dt; flashMesh.visible = true; flashMesh.scale.setScalar(rand(.7,1.3)); flashLight.intensity = 3; }
   else { flashMesh.visible = false; flashLight.intensity = 0; }
+
+  updateHero(dt, 'play', canSprint);
 
   // ---- gelombang ----
   if(!S.between && S.toSpawn === 0 && aliveCount() === 0){
@@ -2191,9 +2350,9 @@ function updateCamera(dt){
   fwd.set(-Math.sin(S.yaw)*cp, Math.sin(S.pitch), -Math.cos(S.yaw)*cp);
   right.set(Math.cos(S.yaw), 0, -Math.sin(S.yaw));
   S.camY = lerp(S.camY ?? S.pos.y, S.pos.y, Math.min(1, dt*14));   // kamera ikut naik, sedikit diredam
-  const pivot = tmpV.set(S.pos.x, 1.65 + S.camY, S.pos.z);
-  const dist = lerp(3.8, 1.9, S.ads), side = lerp(.85, .7, S.ads);
-  const desired = new THREE.Vector3().copy(pivot).addScaledVector(fwd, -dist).addScaledVector(right, side).addScaledVector(up, .25);
+  const pivot = tmpV.set(S.pos.x, 1.5 + S.camY, S.pos.z);
+  const dist = lerp(3.3, 1.6, S.ads), side = lerp(.7, .55, S.ads);
+  const desired = new THREE.Vector3().copy(pivot).addScaledVector(fwd, -dist).addScaledVector(right, side).addScaledVector(up, .2);
   // tarik kamera jika terhalang rintangan
   const toCam = desired.clone().sub(pivot); const len = toCam.length(); toCam.divideScalar(len);
   camRay.set(pivot, toCam); camRay.far = len;
@@ -2242,6 +2401,7 @@ function frame(){
   else if(S.state === 'win'){ updateVictory(dt); }
   else if(S.state === 'menu'){
     menuCamera(dt);
+    if(HERO.on){ gun.position.set(...gunAnchor()); updateHero(dt, 'menu'); }
     for(const z of zombies){ z.phase += dt*2; const s = Math.sin(z.phase); z.legL.rotation.x = s*.3; z.legR.rotation.x = -s*.3;
       z.armL.rotation.x = z.armR.rotation.x = -Math.PI/2 + s*.12; z.g.rotation.y = Math.atan2(-z.pos.x,-z.pos.z); }
   }
