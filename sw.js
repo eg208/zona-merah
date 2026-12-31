@@ -1,13 +1,17 @@
 /* Zona Merah — service worker
    Semua file game disimpan saat pertama dibuka, lalu dimainkan dari cache (bisa offline).
    Saat merilis versi baru, naikkan angka VERSION supaya HP pemain mengunduh ulang. */
-const VERSION = 'zona-merah-v4';
+const VERSION = 'zona-merah-v5';
 const FILES = [
   './',
   './index.html',
   './three.min.js',
   './GLTFLoader.js',
+  './grafis.js',
+  './kota.js',
+  './suara.js',
   './penyintas.json',
+  './zombie_walker.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

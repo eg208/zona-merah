@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Zona Merah</title>
-<meta name="description" content="Third-person shooter zombie low-poly: bertahan 8 gelombang di 4 area.">
+<meta name="description" content="Third-person shooter zombie low-poly: bertahan 11 gelombang di 4 area.">
 <meta name="theme-color" content="#0c0f12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -196,6 +196,52 @@ body.touch .ammo,body.touch #wpnLbl{display:none}
 @media (prefers-reduced-motion:reduce){#rotate .phone{animation:none;transform:rotate(-90deg)}}
 @media (max-width:520px){.ammo .big{font-size:38px}.big{font-size:26px}}
 </style>
+<style>
+/* ---- menu sinematik: adegan game terlihat di kanan, teks di kiri ---- */
+#overlay{background:linear-gradient(90deg,rgba(5,7,10,.93) 0,rgba(5,7,10,.72) 34%,rgba(5,7,10,.12) 64%,rgba(5,7,10,0));justify-items:start;padding-left:max(clamp(20px,6vw,96px),env(safe-area-inset-left,0px))}
+#overlay::before{content:"";position:fixed;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(5,7,10,.7),transparent);pointer-events:none}
+.card{position:relative;width:min(430px,100%);gap:16px}
+#menuCard h1{font-size:clamp(60px,10vw,124px);line-height:.82;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+#menuCard h1 em{color:#e8392b;text-shadow:0 0 34px rgba(232,57,43,.5)}
+.sub{color:#b9bcb4;font-size:16px}
+button.go{transition:background .15s,transform .15s}
+button.go:hover{transform:translateX(4px)}
+button.go:disabled{background:#3a3c3e;color:#b9bcb4;cursor:progress;transform:none}
+.vol{border:0;border-top:1px solid var(--line);padding:12px 0 0}
+.vol .lbl,.gfx>span{font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);min-width:58px}
+.gfx{display:flex;align-items:center;gap:0;flex-wrap:wrap;font-size:14px}
+.gfx>span{margin-right:12px}
+.gfx button{font:600 14px var(--f-ui);color:var(--fg);background:rgba(20,24,28,.6);border:1px solid var(--line);margin-left:-1px;padding:9px 12px;min-height:40px;cursor:pointer}
+.gfx button:hover{color:var(--accent)}
+.gfx button[aria-pressed=true]{background:var(--fg);color:#111;border-color:var(--fg)}
+.gfx button:focus-visible,.how summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gfx output{flex-basis:100%;margin:6px 0 0 70px;font-size:13px;color:var(--muted)}
+.gfx output:empty{display:none}
+.how{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.how summary{cursor:pointer;font-weight:600;padding:4px 0}
+.how .keys{margin-top:10px}.how p{margin:12px 0 0;color:#b9bcb4;line-height:1.5}
+body:not(.touch) .how .tkeys{display:none}
+/* ---- HUD ---- */
+#hud{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#hud::before,#hud::after{content:"";position:absolute;pointer-events:none;width:46vw;height:34vh;bottom:0;z-index:-1}
+#hud::before{left:0;background:radial-gradient(ellipse at 0 100%,rgba(4,6,9,.72),transparent 68%)}
+#hud::after{right:0;background:radial-gradient(ellipse at 100% 100%,rgba(4,6,9,.72),transparent 68%)}
+#hud .lbl{color:#b4b8b0;letter-spacing:.04em;text-transform:none;font-size:13px}
+.area{letter-spacing:0;text-transform:none;font-size:14px;border-left:0;padding-left:0;color:#dcdccf}
+.wave .big{font-size:46px}
+#hpBar{height:12px;border:0;background:rgba(255,255,255,.13);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),transparent calc(20% - 3px) 20%);mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),transparent calc(20% - 3px) 20%)}
+#hpBar>i{background:linear-gradient(90deg,#a81f17,#e8392b)}
+#stBar{height:3px;border:0}
+.ammo .big{font-size:64px}
+#slots div{border:0;border-bottom:3px solid transparent;background:rgba(8,11,14,.5)}
+#slots div.on{border-color:var(--accent);background:rgba(8,11,14,.78)}
+#banner{top:20%}
+#banner .t{color:#f1efe4;font-size:clamp(30px,5vw,64px);text-shadow:0 0 40px rgba(232,57,43,.55),0 3px 18px rgba(0,0,0,.8)}
+#banner .s{letter-spacing:.06em;text-transform:none;font-size:17px;margin-top:6px}
+.from{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:conic-gradient(from -24deg,transparent 0,rgba(232,45,32,.95) 24deg,transparent 48deg);-webkit-mask:radial-gradient(circle,transparent 118px,#000 124px,#000 142px,transparent 150px);mask:radial-gradient(circle,transparent 118px,#000 124px,#000 142px,transparent 150px)}
+@media (max-height:520px){#menuCard h1{font-size:46px}.gfx button{min-height:36px;padding:6px 10px}.how p{font-size:13px}}
+@media (max-width:760px) and (orientation:portrait){#overlay{background:linear-gradient(0deg,rgba(5,7,10,.93),rgba(5,7,10,.55))}}
+</style>
 
 <canvas id="game"></canvas>
 <div id="adsVig"></div>
@@ -243,46 +289,41 @@ body.touch .ammo,body.touch #wpnLbl{display:none}
 
 <div id="overlay">
   <div class="card" id="menuCard">
-    <div class="tape"></div>
     <h1>ZONA<br><em>MERAH</em></h1>
-    <p class="sub">Prototipe third-person shooter. Bertahan dari gelombang zombie di area karantina yang ditinggalkan. Tiap gelombang makin banyak, makin cepat.</p>
-    <dl class="keys">
-      <dt>W A S D</dt><dd>Bergerak</dd>
-      <dt>Mouse</dt><dd>Membidik arah</dd>
-      <dt>Klik kiri</dt><dd>Menembak (tahan untuk otomatis)</dd>
-      <dt>Klik kanan</dt><dd>Bidik lewat bahu (ADS), lebih akurat</dd>
-      <dt>Shift</dt><dd>Lari (menguras stamina)</dd>
-      <dt>Spasi</dt><dd>Lompat: naik ke mobil, barikade, peti kecil, atau hindari pukulan</dd>
-      <dt>R</dt><dd>Isi ulang magazen</dd>
-      <dt>1 2 3 · Scroll</dt><dd>Ganti senjata: Pistol, AK-47, Shotgun (Q = senjata sebelumnya)</dd>
-      <dt>M · Esc</dt><dd>Suara on/off · Jeda</dd>
-      <dt>[ &nbsp;]</dt><dd>Volume turun / naik saat bermain</dd>
-    </dl>
-    <dl class="keys tkeys">
-      <dt>Jempol kiri</dt><dd>Joystick muncul di mana pun kamu sentuh. Dorong penuh ke depan untuk lari.</dd>
-      <dt>Geser kanan</dt><dd>Geser layar sisi kanan untuk membidik</dd>
-      <dt>TEMBAK</dt><dd>Tahan untuk menembak. Sambil ditahan, geser jempol untuk membidik.</dd>
-      <dt>BIDIK</dt><dd>Ketuk untuk bidik lewat bahu, ketuk lagi untuk lepas</dd>
-      <dt>LOMPAT · ISI</dt><dd>Lompat ke atas mobil/peti · isi ulang magazen</dd>
-      <dt>Slot senjata</dt><dd>Ketuk Pistol, AK-47, atau Shotgun di bawah layar untuk ganti</dd>
-      <dt>❚❚</dt><dd>Jeda (pojok kanan atas, di bawah skor)</dd>
-    </dl>
-    <div class="types">
-      <div class="w"><b>Pejalan</b>Lambat, tahan 3 peluru badan.</div>
-      <div class="r"><b>Pelari</b>Muncul gelombang 2. Cepat dan rapuh.</div>
-      <div class="k"><b>Raksasa</b>Muncul gelombang 3. Lambat, pukulannya berat.</div>
+    <p class="sub">Hujan tidak berhenti sejak karantina. Persimpangan kota sudah jatuh, dan mereka mendengar setiap tembakanmu.</p>
+    <div class="btnrow">
+      <button class="go" id="startBtn" disabled>MEMUAT…</button>
+      <button class="go ghost" id="installBtn" hidden>PASANG APLIKASI</button>
     </div>
+    <div class="gfx" role="group" aria-label="Kualitas grafis"><span>Grafis</span><button type="button" data-g="auto">Otomatis</button><button type="button" data-g="tinggi">Tinggi</button><button type="button" data-g="sedang">Sedang</button><button type="button" data-g="rendah">Rendah</button><output></output></div>
     <div class="vol">
       <label class="lbl" for="volA">Volume</label>
       <input type="range" id="volA" min="0" max="100" step="5" value="100">
       <output id="volAOut">100%</output>
       <button type="button" class="test" id="volATest">Tes suara</button>
     </div>
-    <div class="btnrow">
-      <button class="go" id="startBtn">MULAI</button>
-      <button class="go ghost" id="installBtn" hidden>PASANG APLIKASI</button>
-    </div>
-    <span class="note">Tembakan ke kepala = 2,5× damage. Zombie kadang menjatuhkan peluru (kuning) atau kotak medis (merah).</span>
+    <details class="how"><summary>Kontrol dan musuh</summary>
+      <dl class="keys">
+        <dt>W A S D</dt><dd>Bergerak</dd>
+        <dt>Mouse</dt><dd>Mengarahkan bidikan</dd>
+        <dt>Klik kiri</dt><dd>Menembak, tahan untuk otomatis</dd>
+        <dt>Klik kanan</dt><dd>Bidik lewat bahu, lebih akurat</dd>
+        <dt>Shift</dt><dd>Lari, menguras stamina</dd>
+        <dt>Spasi</dt><dd>Lompat ke mobil atau hindari pukulan</dd>
+        <dt>R</dt><dd>Isi ulang</dd>
+        <dt>1 2 3, scroll</dt><dd>Pistol, AK-47, shotgun (Q untuk senjata sebelumnya)</dd>
+        <dt>[ &nbsp;] M</dt><dd>Volume turun, naik, mati</dd>
+        <dt>Esc</dt><dd>Jeda</dd>
+      </dl>
+      <dl class="keys tkeys">
+        <dt>Jempol kiri</dt><dd>Joystick muncul di tempat kamu menyentuh. Dorong penuh ke depan untuk lari.</dd>
+        <dt>Geser kanan</dt><dd>Mengarahkan bidikan</dd>
+        <dt>TEMBAK</dt><dd>Tahan untuk menembak, geser sambil ditahan untuk membidik</dd>
+        <dt>BIDIK</dt><dd>Ketuk untuk membidik lewat bahu, ketuk lagi untuk lepas</dd>
+        <dt>Slot senjata</dt><dd>Ketuk di bawah layar untuk ganti senjata</dd>
+      </dl>
+      <p>Tembakan ke kepala jauh lebih mematikan. Drum merah meledak kalau ditembak: pancing zombie ke dekatnya. Pelari muncul di gelombang 2, raksasa di gelombang 3.</p>
+    </details>
   </div>
   <div class="card" id="pauseCard" hidden>
     <div class="tape"></div>
@@ -294,6 +335,7 @@ body.touch .ammo,body.touch #wpnLbl{display:none}
       <output id="volBOut">100%</output>
       <button type="button" class="test" id="volBTest">Tes suara</button>
     </div>
+    <div class="gfx" role="group" aria-label="Kualitas grafis"><span>Grafis</span><button type="button" data-g="auto">Otomatis</button><button type="button" data-g="tinggi">Tinggi</button><button type="button" data-g="sedang">Sedang</button><button type="button" data-g="rendah">Rendah</button><output></output></div>
     <button class="go" id="resumeBtn">LANJUT</button>
   </div>
   <div class="card" id="overCard" hidden>
@@ -310,7 +352,7 @@ body.touch .ammo,body.touch #wpnLbl{display:none}
   </div>
   <div class="card" id="winCard" hidden>
     <div class="tape win"></div>
-    <span class="lbl">8 gelombang · 4 area · semua dilewati</span>
+    <span class="lbl">11 gelombang · 4 area · semua dilewati</span>
     <h1>TAMAT<br><em class="ok">KAMU SELAMAT</em></h1>
     <p class="sub">Fajar menyingsing di Pemakaman Tua. Zona merah berhasil kamu tembus dari persimpangan kota sampai gerbang terakhir.</p>
     <div class="stats">
@@ -331,6 +373,9 @@ body.touch .ammo,body.touch #wpnLbl{display:none}
 
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
+<script src="grafis.js"></script>
+<script src="kota.js"></script>
+<script src="suara.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -344,18 +389,19 @@ const IS_TOUCH = !!window.__forceTouch || (('ontouchstart' in window || navigato
 if(IS_TOUCH) document.body.classList.add('touch');
 const LOW_GFX = IS_TOUCH;
 const canvas = $('game');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, LOW_GFX ? 1.25 : 2));
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = LOW_GFX ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0b0d10);
 scene.fog = new THREE.FogExp2(0x0b0d10, 0.03);
-const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 260);
+
+const G = ZMGrafis(renderer, scene, camera, IS_TOUCH);   // grafis.js: pantulan, hujan, bloom, partikel
 
 function resize(){
   const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false);
+  if(G.q) G.resize();
   camera.aspect = w/h; camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
@@ -364,9 +410,9 @@ const hemi = new THREE.HemisphereLight(0x5a6478, 0x15120f, 0.5); scene.add(hemi)
 const moon = new THREE.DirectionalLight(0x9fb0d0, 0.45);
 moon.position.set(-30, 50, 20);
 moon.castShadow = true;
-moon.shadow.mapSize.set(LOW_GFX ? 1024 : 2048, LOW_GFX ? 1024 : 2048);
-Object.assign(moon.shadow.camera, {left:-55, right:55, top:55, bottom:-55, near:1, far:140});
-scene.add(moon);
+moon.shadow.mapSize.set(1024, 1024); moon.shadow.bias = -.0006; moon.shadow.normalBias = .04;
+Object.assign(moon.shadow.camera, {left:-34, right:34, top:34, bottom:-34, near:1, far:140});
+scene.add(moon); scene.add(moon.target);   // bayangan mengikuti pemain
 
 /* ---------- kota: persimpangan senja ----------
    Grid jalan 3×3 (pusat jalan di -28, 0, 28; lebar 10 m) membagi area jadi 16 blok.
@@ -377,6 +423,7 @@ let seed = 7;
 const srand = () => (seed = (seed*16807) % 2147483647) / 2147483647;
 const srange = (a,b) => a + srand()*(b-a);
 const spick = arr => arr[Math.floor(srand()*arr.length)];
+let levelIdx = -1;
 let LV = new THREE.Group(); scene.add(LV);   // grup geometri area aktif
 const boxes = [];          // AABB untuk tabrakan
 const solidMeshes = [];    // untuk raycast peluru & kamera
@@ -403,49 +450,15 @@ function blk(x, y0, z, w, h, d, mat, opt){
   if(opt.collide || opt.solid) solidMeshes.push(m);
   return m;
 }
-const collider = (x,z,w,d,h) => boxes.push({minX:x-w/2, maxX:x+w/2, minZ:z-d/2, maxZ:z+d/2, h});
+const collider = (x,z,w,d,h) => { const b = {minX:x-w/2, maxX:x+w/2, minZ:z-d/2, maxZ:z+d/2, h}; boxes.push(b); return b; };
+// tinggi permukaan: di kota, trotoar 12 cm lebih tinggi dari jalan
+const onBlock = v => { const a = Math.abs(v); return (a > 5 && a < 23) || a > 33; };
+const groundY = (x,z) => levelIdx === 0 && onBlock(x) && onBlock(z) ? .12 : 0;
 
 const ROADS = [-28, 0, 28], RW = 5;
 const SPANS = [[-46,-33],[-23,-5],[5,23],[33,46]];       // rentang blok di antara jalan
 const nearestRoad = v => ROADS.reduce((a,r) => Math.abs(v-r) < Math.abs(v-a) ? r : a, ROADS[0]);
 
-/* ---- tanah: satu tekstur aspal dengan marka jalan ---- */
-function cityGroundTexture(){
-  const N = 2048, s = N/100, P = v => (v+50)*s;
-  const c = document.createElement('canvas'); c.width = c.height = N;
-  const g = c.getContext('2d');
-  g.fillStyle = '#35373a'; g.fillRect(0,0,N,N);
-  for(let i=0;i<60000;i++){ const v = 44+Math.random()*24|0; g.fillStyle = `rgba(${v},${v},${v+2},.5)`; g.fillRect(Math.random()*N, Math.random()*N, 2, 2); }
-  g.fillStyle = 'rgba(18,18,20,.3)';
-  for(let i=0;i<40;i++){ g.beginPath(); g.ellipse(Math.random()*N, Math.random()*N, rand(20,80), rand(10,40), Math.random()*3, 0, 7); g.fill(); }
-  // garis tengah putus-putus
-  g.fillStyle = 'rgba(225,225,215,.75)';
-  for(const r of ROADS) for(let t=-50; t<50; t+=6){
-    const mid = t+1.25; if(ROADS.some(q => Math.abs(mid-q) < RW+4.2)) continue;
-    g.fillRect(P(t), P(r)-.09*s, 2.5*s, .18*s);
-    g.fillRect(P(r)-.09*s, P(t), .18*s, 2.5*s);
-  }
-  // garis tepi tipis
-  g.fillStyle = 'rgba(238,236,248,.3)';
-  for(const r of ROADS) for(const sg of [-1,1]){ const e = r + sg*(RW-.35);
-    for(const [a,b] of [[-50,-33],[-23,-5],[5,23],[33,50]]){
-      g.fillRect(P(a), P(e)-.06*s, (b-a)*s, .12*s); g.fillRect(P(e)-.06*s, P(a), .12*s, (b-a)*s); } }
-  // zebra cross di setiap persimpangan
-  g.fillStyle = 'rgba(228,228,218,.8)';
-  for(const cx of ROADS) for(const cz of ROADS) for(const sg of [-1,1]){
-    const xa = cx + (sg > 0 ? RW+.8 : -RW-3.4);
-    for(let z = cz-RW+.6; z < cz+RW-.6; z += 1.05) g.fillRect(P(xa), P(z), 2.6*s, .55*s);
-    const za = cz + (sg > 0 ? RW+.8 : -RW-3.4);
-    for(let x = cx-RW+.6; x < cx+RW-.6; x += 1.05) g.fillRect(P(x), P(za), .55*s, 2.6*s);
-  }
-  // tutup gorong-gorong
-  for(const [x,z] of [[9,2],[-12,-2.5],[2.5,-17],[-30,12],[16,-27],[30,-9],[-2,33]]){
-    g.fillStyle = '#25272a'; g.beginPath(); g.arc(P(x), P(z), .45*s, 0, 7); g.fill();
-    g.strokeStyle = '#46494d'; g.lineWidth = 2; g.stroke();
-  }
-  const t = new THREE.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
-}
 let ground = null;
 function makeGround(tex, outerColor){
   ground = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshStandardMaterial({map:tex, roughness:.95}));
@@ -496,17 +509,7 @@ function faceMat(base, faceW, h){
   m.userData.own = true; return m;
 }
 
-/* ---- elemen kota ---- */
-function tree(x, z, s){
-  s = s || srange(.8,1.2);
-  const tr = new THREE.Mesh(new THREE.CylinderGeometry(.14*s,.2*s,2.4*s,6), MAT.trunk);
-  tr.position.set(x,1.2*s,z); tr.castShadow = true; LV.add(tr); solidMeshes.push(tr);
-  const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6*s,0), spick(leafMats));
-  leaf.position.set(x, 3.2*s, z); leaf.scale.y = 1.25; leaf.rotation.set(srand()*3, srand()*3, 0); leaf.castShadow = true; LV.add(leaf);
-  if(srand() < .5){ const l2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1*s,0), spick(leafMats));
-    l2.position.set(x+srange(-.6,.6), 4.3*s, z+srange(-.6,.6)); l2.castShadow = true; LV.add(l2); }
-  collider(x, z, .5, .5, 4);
-}
+const tree = (x,z,s) => K.tree(x,z,s);
 function fenceSeg(xa, za, xb, zb){
   const alongX = Math.abs(xb-xa) > Math.abs(zb-za), L = alongX ? Math.abs(xb-xa) : Math.abs(zb-za);
   if(L < .4) return;
@@ -537,241 +540,14 @@ function bench(x, z, alongX){
 const bin = (x,z) => { blk(x,0,z,.55,.85,.55,MAT.bin,{collide:true}); blk(x,.85,z,.62,.08,.62,MAT.dark); };
 const hydrant = (x,z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.75,7), MAT.hydrant); m.position.set(x,.38,z); m.castShadow = true; LV.add(m); collider(x,z,.4,.4,.8); };
 
-let lightBudget = 6;
 const lampSpots = [];
-// lampu jalan nyata untuk lampu terdekat dari tengah; sisanya cukup genangan cahaya palsu
-function lightLamps(color){
-  lampSpots.sort((a,b) => Math.hypot(a.x,a.z) - Math.hypot(b.x,b.z)).slice(0, LOW_GFX ? Math.min(3, lightBudget) : lightBudget).forEach(s => {
-    const l = new THREE.PointLight(color || 0xffb866, 1.4, 16, 2); l.position.set(s.x, s.y, s.z); LV.add(l);
-  });
-}
-function streetLamp(x, z, tx, tz){
-  const H = 6.6, ang = Math.atan2(tx-x, tz-z), L = 2.6;
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,H,7), MAT.pole);
-  pole.position.set(x, H/2, z); pole.castShadow = true; LV.add(pole); solidMeshes.push(pole);
-  blk(x, 0, z, .35, .4, .35, MAT.poleDk);
-  const hx = x + Math.sin(ang)*L, hz = z + Math.cos(ang)*L;
-  const arm = new THREE.Mesh(unitBox, MAT.pole); arm.scale.set(.1,.1,L); arm.position.set((x+hx)/2, H-.1, (z+hz)/2); arm.rotation.y = ang; LV.add(arm);
-  const headM = new THREE.Mesh(unitBox, MAT.pole); headM.scale.set(.45,.16,.9); headM.position.set(hx, H-.22, hz); headM.rotation.y = ang; LV.add(headM);
-  const bulb = new THREE.Mesh(unitBox, MAT.lampHead); bulb.scale.set(.32,.04,.7); bulb.position.set(hx, H-.31, hz); bulb.rotation.y = ang; LV.add(bulb);
-  const pool = new THREE.Mesh(new THREE.PlaneGeometry(8,8), new THREE.MeshBasicMaterial({map:poolTex, color:0xffc27a, transparent:true, opacity:.5,
-    blending:THREE.AdditiveBlending, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1}));
-  pool.rotation.x = -Math.PI/2; pool.position.set(hx, .03, hz); LV.add(pool);
-  lampSpots.push({x:hx, z:hz, y:H-.5});
-  collider(x, z, .35, .35, H);
-}
-function trafficLight(x, z, ax, az){   // (ax,az) = arah lengan di atas jalan (sumbu x atau z)
-  const H = 5.2, L = 4.2;
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.1,.13,H,7), MAT.poleDk);
-  pole.position.set(x, H/2, z); pole.castShadow = true; LV.add(pole); solidMeshes.push(pole);
-  blk(x + ax*L/2, H-.25, z + az*L/2, ax ? L : .1, .1, az ? L : .1, MAT.poleDk);
-  const sx = x + ax*(L-.4), sz = z + az*(L-.4);
-  blk(sx, H-1.45, sz, .42, 1.2, .42, MAT.sigBox);
-  // lampu menghadap jalan yang tegak lurus lengan
-  const fx = az ? 0 : 0, red = srand() < .5;
-  const lamps = [[MAT.red, H-.6], [MAT.amber, H-.95], [MAT.green, H-1.3]];
-  lamps.forEach(([m, y], i) => {
-    const on = (i === 0 && red) || (i === 2 && !red);
-    for(const s of [-1,1]){
-      const px = az ? sx + s*.22 : sx, pz = ax ? sz + s*.22 : sz;
-      blk(px, y-.12, pz, az ? .04 : .24, .24, ax ? .04 : .24, on ? m : MAT.sigOff, {shadow:false});
-    }
-  });
-  // lampu penyeberang kecil di tiang
-  blk(x, 2.4, z, .32, .42, .32, MAT.sigBox); blk(x, 2.5, z, .34, .2, .34, red ? MAT.green : MAT.red, {shadow:false});
-  collider(x, z, .35, .35, H);
-}
+function lightLamps(color){ for(const s of lampSpots) G.addLight(s.x, s.y, s.z, color || 0xffb866, 1.9, 13); }
+const streetLamp = (x,z,tx,tz) => K.streetLamp(x,z,tx,tz);
+const vehicle = (...a) => K.vehicle(...a);
 
-/* ---- kendaraan (diam) ---- */
-function vehicle(type, x0, z0, axis, sg, color){
-  const body = MS(color, {roughness:.45, metalness:.2});
-  const tf = (lx, lz) => { lx *= sg; lz *= sg; return axis === 'x' ? [x0+lx, z0+lz] : [x0-lz, z0+lx]; };
-  const P = (lx, y0, lz, w, h, d, mat, solid) => { const [wx,wz] = tf(lx,lz);
-    return blk(wx, y0, wz, axis==='x'?w:d, h, axis==='x'?d:w, mat, {solid:solid !== false}); };
-  const C = (lx, lz, w, d, top) => { const [wx,wz] = tf(lx,lz); collider(wx, wz, axis==='x'?w:d, axis==='x'?d:w, top); };
-  const wheel = (lx, lz, r) => { const [wx,wz] = tf(lx,lz);
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .3, 10), MAT.tire);
-    if(axis === 'x') m.rotation.x = Math.PI/2; else m.rotation.z = Math.PI/2;
-    m.position.set(wx, r, wz); m.castShadow = true; LV.add(m); };
-  const lights = (fx, y, hw, rx) => { for(const s of [-1,1]){ P(fx, y, s*hw, .06, .14, .32, MAT.head, false); P(rx, y+.05, s*hw, .06, .14, .28, MAT.tail, false); } };
-  if(type === 'sedan'){
-    P(0,.3,0, 4.4,.62,1.9, body); P(-.25,.92,0, 2.3,.5,1.72, MAT.glass); P(-.25,1.42,0, 2.1,.08,1.62, body);
-    P(1.6,.92,0, .9,.06,1.8, body);
-    lights(2.2,.6,.62,-2.2); for(const a of [1.35,-1.35]) for(const b of [-.92,.92]) wheel(a,b,.34);
-    C(0,0,4.4,1.9,.95); C(-.25,0,2.3,1.72,1.5);
-  } else if(type === 'pickup'){
-    P(0,.35,0, 5.3,.6,2.0, body); P(.85,.95,0, 1.9,.6,1.9, MAT.glass); P(.85,1.55,0, 1.8,.08,1.82, body);
-    for(const s of [-1,1]) P(-1.35,.95,s*.95, 2.6,.4,.1, body); P(-2.6,.95,0, .1,.4,2.0, body);
-    lights(2.65,.65,.65,-2.65); for(const a of [1.7,-1.6]) for(const b of [-.95,.95]) wheel(a,b,.38);
-    C(0,0,5.3,2.0,.98); C(.85,0,1.9,1.9,1.63);
-  } else if(type === 'jeep'){
-    P(0,.45,0, 4.0,.7,1.9, body); P(1.55,1.15,0, .9,.05,1.8, body);
-    P(.55,1.15,0, .08,.6,1.7, MAT.glass);
-    for(const a of [.5,-1.55]) for(const s of [-1,1]) P(a,1.15,s*.86, .08,.68,.08, MAT.dark);
-    P(-.5,1.8,0, 2.15,.08,1.8, MAT.dark); P(-2.08,.6,0, .2,.62,.62, MAT.tire);
-    lights(2.0,.85,.65,-2.0); for(const a of [1.25,-1.25]) for(const b of [-.98,.98]) wheel(a,b,.45);
-    C(0,0,4.0,1.9,1.15); C(-.5,0,2.15,1.8,1.9);
-  } else if(type === 'boxtruck'){
-    P(0,.5,0, 8.6,.35,2.3, MAT.dark); P(3.2,.85,0, 2.0,1.6,2.3, body);
-    P(4.21,1.55,0, .04,.7,2.0, MAT.glass, false); for(const s of [-1,1]) P(3.45,1.6,s*1.16, 1.0,.55,.04, MAT.glass, false);
-    P(-1.05,.85,0, 6.4,2.5,2.5, MS(0x4e5258));
-    lights(4.22,1.05,.85,-4.26); for(const a of [3.0,-2.2,-3.3]) for(const b of [-1.05,1.05]) wheel(a,b,.5);
-    C(3.2,0,2.0,2.3,2.45); C(-1.05,0,6.4,2.5,3.35);
-  } else if(type === 'flatbed'){
-    P(0,.55,0, 9,.4,1.0, MAT.dark); P(0,.95,0, 10,.25,2.5, MS(0x6c6f73));
-    for(const s of [-1,1]) P(0,.95,s*1.27, 10,.25,.06, MAT.orange);
-    for(const s of [-1,1]) P(3.2,0,s*.8, .15,.95,.15, MAT.dark);
-    for(const a of [-3,-4.1]) for(const b of [-1.05,1.05]) wheel(a,b,.48);
-    P(-2,1.2,0, 2,1.2,2, MAT.crate); P(1.6,1.2,.1, 1.4,.9,1.6, MAT.crate);
-    C(0,0,10,2.5,1.2); C(-2,0,2,2,2.4); C(1.6,.1,1.4,1.6,2.1);
-  }
-}
-
-/* ---- isi blok ---- */
-const BLOCK_TYPE = [   // [indeks x][indeks z]
-  ['house',   'building','parking', 'house'],
-  ['building','park',    'building','park'],
-  ['park',    'building','house',   'building'],
-  ['house',   'parking', 'building','house'],
-];
-const BUILD_COLORS = [0x7a5048, 0x8e6656, 0x56767a, 0x6e6a60, 0x8a7258, 0x5e6878];
-const HOUSE_COLORS = [0xa88272, 0xb09a7c, 0x8496a0, 0x9a8a78];
-const ACCENTS = [0xff5fa2, 0x37d6c4, 0xffb347];
-// sisi lot yang paling dekat ke jalan: {n,s,w,e}
-function roadSide(x0,z0,x1,z1){
-  const d = {w: Math.min(...ROADS.map(r => Math.abs(x0-r))), e: Math.min(...ROADS.map(r => Math.abs(x1-r))),
-             n: Math.min(...ROADS.map(r => Math.abs(z0-r))), s: Math.min(...ROADS.map(r => Math.abs(z1-r)))};
-  return Object.keys(d).reduce((a,k) => d[k] < d[a] ? k : a, 'n');
-}
-function building(x0,z0,x1,z1){
-  const w = x1-x0, d = z1-z0, cx = (x0+x1)/2, cz = (z0+z1)/2, h = srange(6,13);
-  const base = spick(BUILD_COLORS);
-  const mats = [faceMat(base,d,h), faceMat(base,d,h), MAT.roof, MAT.roof, faceMat(base,w,h), faceMat(base,w,h)];
-  blk(cx, 0, cz, w, h, d, mats, {collide:true});
-  blk(cx, h, cz, w+.3, .45, d+.3, MAT.trim);
-  for(let i=0;i<2;i++) blk(cx+srange(-w/3,w/3), h+.45, cz+srange(-d/3,d/3), srange(1,2), .9, srange(1,2), MAT.concrete);
-  // pintu toko + kanopi + papan nama menyala di sisi jalan
-  const side = roadSide(x0,z0,x1,z1), acc = MB(spick(ACCENTS));
-  const awn = MS(spick([0x37a6a0,0xc8504a,0xe0a03a]));
-  if(side === 'n' || side === 's'){ const z = side === 'n' ? z0 : z1, o = side === 'n' ? -1 : 1;
-    blk(cx, 0, z+o*.03, 1.8, 2.5, .08, MAT.dark); blk(cx, 2.8, z+o*.7, 4, .15, 1.4, awn); blk(cx, 3.15, z+o*.06, 3.4, .45, .08, acc, {shadow:false}); }
-  else { const x = side === 'w' ? x0 : x1, o = side === 'w' ? -1 : 1;
-    blk(x+o*.03, 0, cz, .08, 2.5, 1.8, MAT.dark); blk(x+o*.7, 2.8, cz, 1.4, .15, 4, awn); blk(x+o*.06, 3.15, cz, .08, .45, 3.4, acc, {shadow:false}); }
-  return {h, cx, cz, w, d};
-}
-function house(x0,z0,x1,z1){
-  const lw = x1-x0, ld = z1-z0, cx = (x0+x1)/2, cz = (z0+z1)/2;
-  const w = Math.min(lw-3.5, 8), d = Math.min(ld-4, 6.5), h = 3.4, base = spick(HOUSE_COLORS);
-  const hx = cx, hz = cz - .6;
-  blk(hx, 0, hz, w, h, d, [faceMat(base,d,h), faceMat(base,d,h), MAT.roof, MAT.roof, faceMat(base,w,h), faceMat(base,w,h)], {collide:true});
-  const sh = new THREE.Shape(); sh.moveTo(-w/2-.35,0); sh.lineTo(w/2+.35,0); sh.lineTo(0,1.9); sh.lineTo(-w/2-.35,0);
-  const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth:d+.6, bevelEnabled:false}), MAT.houseRoof);
-  roof.position.set(hx, h, hz-(d+.6)/2); roof.castShadow = true; LV.add(roof);
-  blk(hx, 0, hz+d/2+.05, 1.3, 2.3, .1, MAT.dark);   // pintu
-  blk(hx, 0, hz+d/2+.8, 2.6, .2, 1.5, MAT.concrete);   // teras
-  fenceRect(x0+.4, z0+.4, x1-.4, z1-.4, {[roadSide(x0,z0,x1,z1)]:true, s:true});
-  tree(x0+1.6, z1-1.6); tree(x1-1.6, z0+1.6, srange(.7,1));
-  bin(x1-1.2, z1-1.0);
-}
-function park(x0,z0,x1,z1){
-  const cx = (x0+x1)/2, cz = (z0+z1)/2;
-  fenceRect(x0+.4, z0+.4, x1-.4, z1-.4, {n:true, s:true, e:true, w:true});
-  const spots = [];
-  for(let i=0;i<14 && spots.length<5;i++){
-    const x = srange(x0+2, x1-2), z = srange(z0+2, z1-2);
-    if(Math.hypot(x-cx, z-cz) < 2.8 || spots.some(p => Math.hypot(p[0]-x, p[1]-z) < 3.4)) continue;
-    spots.push([x,z]); tree(x, z);
-  }
-  bench(cx, z0+1.6, true); bench(x0+1.6, cz, false);
-  // ayunan
-  const sx = cx + (srand() < .5 ? -1 : 1)*Math.min(3, (x1-x0)/4), sz = cz;
-  for(const a of [-1.4,1.4]) for(const b of [-.6,.6]) blk(sx+a, 0, sz+b, .12, 2.4, .12, MAT.poleDk, {solid:true});
-  blk(sx, 2.4, sz, 3, .12, .14, MAT.poleDk);
-  for(const a of [-.6,.6]){ blk(sx+a, 1.0, sz, .03, 1.4, .03, MAT.pole); blk(sx+a, .55, sz, .6, .06, .3, MAT.orange); }
-  collider(sx-1.4, sz, .3, 1.4, 2.4); collider(sx+1.4, sz, .3, 1.4, 2.4);
-  bin(x1-1, z0+1);
-}
-function parking(x0,z0,x1,z1){
-  const lineM = MB(0xc8c8be);
-  for(let x = x0+1; x <= x1-1; x += 2.8){
-    blk(x, .135, z0+2.6, .1, .01, 4.4, lineM, {shadow:false});
-    blk(x, .135, z1-2.6, .1, .01, 4.4, lineM, {shadow:false});
-  }
-  const slots = []; for(let x = x0+1; x+2.8 <= x1-1; x += 2.8){ slots.push([x+1.4, z0+2.6, -1]); slots.push([x+1.4, z1-2.6, 1]); }
-  let n = 0;
-  for(const [x,z,s] of slots){ if(srand() < .4 && n < 4){ n++; vehicle(spick(['sedan','sedan','pickup','jeep']), x, z, 'z', s, spick([0xe6e3ee,0x4a6ab0,0x5a5f6a,0x9a9aa8,0xc23a2e])); } }
-}
-
-function buildCity(){
-  makeGround(cityGroundTexture(), 0x26282b);
-for(let i=0;i<4;i++) for(let j=0;j<4;j++){
-  let [x0,x1] = SPANS[i], [z0,z1] = SPANS[j];
-  // trotoar (sisi luar area diperpanjang supaya kota tidak terputus)
-  const vx0 = x0 === -46 ? -50 : x0, vx1 = x1 === 46 ? 50 : x1, vz0 = z0 === -46 ? -50 : z0, vz1 = z1 === 46 ? 50 : z1;
-  blk((vx0+vx1)/2, 0, (vz0+vz1)/2, vx1-vx0, .1, vz1-vz0, MAT.curb, {shadow:false});
-  const pm = new THREE.MeshStandardMaterial({map:paveTex.clone(), roughness:.9}); pm.map.needsUpdate = true; pm.map.repeat.set((vx1-vx0-.4)/2, (vz1-vz0-.4)/2);
-  blk((vx0+vx1)/2, .1, (vz0+vz1)/2, vx1-vx0-.4, .02, vz1-vz0-.4, pm, {shadow:false});
-  const lx0 = x0+2.6, lx1 = x1-2.6, lz0 = z0+2.6, lz1 = z1-2.6, type = BLOCK_TYPE[i][j];
-  const surf = type === 'parking' ? MAT.lot : type === 'park' ? (srand() < .5 ? MAT.grass : MAT.dirt) : type === 'house' ? MAT.grass : MAT.curb;
-  blk((lx0+lx1)/2, .1, (lz0+lz1)/2, lx1-lx0, .03, lz1-lz0, surf, {shadow:false});
-  if(type === 'building') building(lx0+.4, lz0+.4, lx1-.4, lz1-.4);
-  else if(type === 'house') house(lx0, lz0, lx1, lz1);
-  else if(type === 'park') park(lx0, lz0, lx1, lz1);
-  else parking(lx0, lz0, lx1, lz1);
-  // pohon & perabot trotoar
-  if(type !== 'park' && (x1-x0) > 15){ const tz = srand() < .5 ? z0+1.2 : z1-1.2; tree((x0+x1)/2 + srange(-3,3), tz, srange(.7,.9)); }
-  if(srand() < .5) hydrant(x0+1, (z0+z1)/2 + srange(-3,3));
-}
-
-// lampu jalan & lampu lalu lintas di sudut setiap persimpangan
-for(const cx of ROADS) for(const cz of ROADS){
-  const corners = [[1,1],[-1,-1],[1,-1],[-1,1]];
-  corners.forEach(([sx,sz], k) => {
-    const x = cx + sx*(RW+1.0), z = cz + sz*(RW+1.0);
-    if(Math.abs(x) > 46 || Math.abs(z) > 46) return;
-    if(k < 2) streetLamp(x, z, cx + sx*1.5, cz + sz*1.5);
-    else trafficLight(x, z, k === 2 ? -sx : 0, k === 2 ? 0 : -sz);
-  });
-}
-lightLamps();
-
-// kendaraan parkir di pinggir jalan (posisi, sumbu, arah, jenis, warna)
-[
-  [ 14,   3.6, 'x', -1, 'boxtruck', 0xd9d6e2],
-  [-14,  -3.6, 'x',  1, 'sedan',    0xe6e3ee],
-  [-14, -24.4, 'x',  1, 'flatbed',  0x6c6f73],
-  [-3.6,  15,  'z', -1, 'jeep',     0xc23a2e],
-  [ 3.6, -14,  'z',  1, 'pickup',   0xd8d2c4],
-  [ 14,  31.6, 'x', -1, 'sedan',    0x4a6ab0],
-  [ 31.6,-14,  'z',  1, 'boxtruck', 0xcfcbd8],
-  [-24.4, 14,  'z', -1, 'sedan',    0x5a5f6a],
-  [ 40,  -3.6, 'x',  1, 'sedan',    0x9a9aa8],
-  [ 3.6, -40,  'z',  1, 'jeep',     0x3f6f5a],
-  [-40,   3.6, 'x', -1, 'pickup',   0x8a4a3a],
-].forEach(([x,z,ax,sg,t,c]) => vehicle(t, x, z, ax, sg, c));
-
-// penghalang jalan di batas area
-for(const r of ROADS) for(const s of [-1,1]){
-  for(const o of [-2.4, 2.4]){
-    const m1 = new THREE.MeshStandardMaterial({map:stripeTex, roughness:.7});
-    if(true){ blk(s*45.4, 0, r+o, .6, 1.0, 4.4, [MAT.concrete,MAT.concrete,MAT.concrete,MAT.concrete,m1,m1], {collide:true});
-              blk(r+o, 0, s*45.4, 4.4, 1.0, .6, [m1,m1,MAT.concrete,MAT.concrete,MAT.concrete,MAT.concrete], {collide:true}); }
-  }
-}
-
-// deretan gedung di luar area (latar, tanpa tabrakan)
-for(const s of [-1,1]) for(const alongX of [true,false]){
-  for(let t=-62; t<62;){
-    const w = srange(7,13); const mid = t + w/2;
-    if(ROADS.some(r => Math.abs(mid - r) < RW + w/2 + .5)){ t += 2; continue; }
-    const h = srange(8,22), base = spick(BUILD_COLORS), dd = 10;
-    const x = alongX ? mid : s*(51+dd/2), z = alongX ? s*(51+dd/2) : mid;
-    const W = alongX ? w : dd, D = alongX ? dd : w;
-    blk(x, 0, z, W-.6, h, D, [faceMat(base,D,h), faceMat(base,D,h), MAT.roof, MAT.roof, faceMat(base,W,h), faceMat(base,W,h)], {shadow:false});
-    t += w;
-  }
-}
-}
+// Level 1 (kota), kendaraan, pohon, dan lampu jalan ada di kota.js
+const K = ZMKota({G, blk, collider, solid:m => { solidMeshes.push(m); return m; }, MS, MB, MAT, srand, srange, spick, TOUCH:IS_TOUCH, fenceRect, bench, groundY,
+  add:o => { LV.add(o); return o; }, root:() => LV, setGround:m => { ground = m; }});
 
 /* ---------- area lain & pergantian level ---------- */
 // tanah 100×100 m dilukis di kanvas; draw(g, P, s) menerima konversi meter → piksel
@@ -825,7 +601,7 @@ function lantern(x, z, color){   // lampu tiang pendek
   blk(x, 0, z, .14, 2.6, .14, MAT.poleDk, {solid:true});
   blk(x, 2.6, z, .42, .5, .42, MB(color || 0xffc070), {shadow:false});
   blk(x, 3.1, z, .55, .1, .55, MAT.poleDk);
-  const pool = new THREE.Mesh(new THREE.PlaneGeometry(6,6), new THREE.MeshBasicMaterial({map:poolTex, color:color || 0xffb060, transparent:true, opacity:.4,
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(6,6), new THREE.MeshBasicMaterial({fog:false, map:poolTex, color:color || 0xffb060, transparent:true, opacity:.4,
     blending:THREE.AdditiveBlending, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1}));
   pool.rotation.x = -Math.PI/2; pool.position.set(x, .05, z); LV.add(pool);
   lampSpots.push({x, z, y:2.8}); collider(x, z, .3, .3, 2.6);
@@ -934,8 +710,8 @@ function buildGasStation(){
   blk(cx, 5.15, cz-cd/2-.03, cw+.1, .55, .06, band, {shadow:false}); blk(cx, 5.15, cz+cd/2+.03, cw+.1, .55, .06, band, {shadow:false});
   blk(cx-cw/2-.03, 5.15, cz, .06, .55, cd+.1, band, {shadow:false}); blk(cx+cw/2+.03, 5.15, cz, .06, .55, cd+.1, band, {shadow:false});
   for(const px of [-6,0,6]) for(const pz of [-3,3]) blk(cx+px, 4.95, cz+pz, 2.2, .05, .6, MB(0xf4f6ff), {shadow:false});
-  for(const px of [-6,6]){ const l = new THREE.PointLight(0xe8eeff, 1.3, 18, 2); l.position.set(cx+px, 4.6, cz); LV.add(l); }
-  const pool = new THREE.Mesh(new THREE.PlaneGeometry(24,16), new THREE.MeshBasicMaterial({map:poolTex, color:0xdfe6ff, transparent:true, opacity:.45,
+  for(const px of [-6,6]) G.addLight(cx+px, 4.4, cz, 0xe8eeff, 2.4, 18);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(24,16), new THREE.MeshBasicMaterial({fog:false, map:poolTex, color:0xdfe6ff, transparent:true, opacity:.45,
     blending:THREE.AdditiveBlending, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1}));
   pool.rotation.x = -Math.PI/2; pool.position.set(cx, .04, cz); LV.add(pool);
   // pulau pompa
@@ -1081,35 +857,43 @@ function buildCemetery(){
   scatter(10, .6, .6, 2.5, (x,z) => deadTree(x, z), {centerR:12});
   for(const [x,z] of [[3,12],[-3,-12],[12,-3],[-12,3],[3,32],[-3,-32],[32,3],[-32,-3]]) lantern(x, z, 0xffb060);
   bench(0, 9.5, true); bench(0, -9.5, true); bench(9.5, 0, false); bench(-9.5, 0, false);
-  lightBudget = 5; lightLamps(0xffa850); lightBudget = 6;
+  lightLamps(0xffa850);
 }
 
 /* ===== daftar area & pergantian ===== */
+// n = jumlah gelombang sebelum pindah area; top/hor/glow = warna langit; wet = basah 0..1; ex = eksposur; rain = hujan & petir
 const LEVELS = [
-  {name:'Persimpangan Kota',     build:() => buildCity(),        bg:0x0b0d10, fog:.030, sky:0x5a6478, gnd:0x15120f, hi:.5,  moon:0x9fb0d0, mi:.45},
-  {name:'Kawasan Gudang',        build:() => buildIndustrial(),  bg:0x0d0e0f, fog:.028, sky:0x5c6070, gnd:0x17140f, hi:.5,  moon:0xa8b0c0, mi:.4},
-  {name:'Pom Bensin Jalan Raya', build:() => buildGasStation(),  bg:0x0b0c12, fog:.022, sky:0x5a5e7a, gnd:0x1a1610, hi:.55, moon:0xa0a8d0, mi:.5},
-  {name:'Pemakaman Tua',         build:() => buildCemetery(),    bg:0x080c0a, fog:.040, sky:0x4a5a52, gnd:0x0f120e, hi:.45, moon:0xa8c8b8, mi:.45},
+  {n:5, name:'Persimpangan Kota',     build:() => K.build(),          fogC:0x1c232d, fog:.0125, sky:0x6f86ad, gnd:0x2b2622, hi:.30, moon:0x9fb8e6, mi:.30, top:0x141b28, hor:0x2a2e39, glow:0x5a3c33, wet:1, rain:1, ex:1.3, env:.55},
+  {n:2, name:'Kawasan Gudang',        build:() => buildIndustrial(),  fogC:0x20232a, fog:.016,  sky:0x7f8aa5, gnd:0x35302a, hi:.55, moon:0xb8c4dc, mi:.60, top:0x141a24, hor:0x2c2c30, glow:0x5a4632, wet:0, ex:1.25, env:.6},
+  {n:2, name:'Pom Bensin Jalan Raya', build:() => buildGasStation(),  fogC:0x1c2130, fog:.013,  sky:0x7c86b0, gnd:0x363028, hi:.55, moon:0xb0bce6, mi:.62, top:0x121830, hor:0x2a2c40, glow:0x4a3a48, wet:0, ex:1.25, env:.6},
+  {n:2, name:'Pemakaman Tua',         build:() => buildCemetery(),    fogC:0x1b2622, fog:.021,  sky:0x6f8c80, gnd:0x28302a, hi:.55, moon:0xb4dccb, mi:.72, top:0x101c1c, hor:0x24342e, glow:0x2c4038, wet:0, ex:1.3,  env:.6},
 ];
-let levelIdx = -1, levelCycle = 0;
+levelIdx = -1; let levelCycle = 0;
+const S0 = {x:0,z:0};
 function clearLevel(){
   scene.remove(LV);
   LV.traverse(o => {
     if(o.geometry && o.geometry !== unitBox) o.geometry.dispose();
     const ms = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+    if(o.isSprite) o.material.dispose();
     for(const m of ms) if(m.userData && m.userData.own){ if(m.map) m.map.dispose(); if(m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); }
   });
   LV = new THREE.Group(); scene.add(LV);
-  boxes.length = 0; solidMeshes.length = 0; lampSpots.length = 0;
+  boxes.length = 0; solidMeshes.length = 0; lampSpots.length = 0; G.sources.length = 0; G.wetMeshes.length = 0; for(const k in K.dyn) K.dyn[k].length = 0;
 }
 function loadLevel(i, cycle){
   clearLevel(); levelIdx = i; levelCycle = cycle || 0;
   const L = LEVELS[i];
   seed = 7 + i*131 + levelCycle*977;   // tiap putaran isi area sedikit berbeda
   L.build();
-  scene.background.setHex(L.bg); scene.fog.color.setHex(L.bg); scene.fog.density = L.fog;
-  hemi.color.setHex(L.sky); hemi.groundColor.setHex(L.gnd); hemi.intensity = L.hi;
-  moon.color.setHex(L.moon); moon.intensity = L.mi;
+  for(const m of G.bake(LV)) if(m.userData.wetSurf) G.wetMeshes.push(m);
+  if(ground && !G.wetMeshes.includes(ground)) G.wetMeshes.push(ground);
+  scene.background = null; scene.fog.color.copy(G.lin(L.fogC)); scene.fog.density = L.fog;
+  hemi.color.copy(G.lin(L.sky)); hemi.groundColor.copy(G.lin(L.gnd)); hemi.intensity = L.hi*1.6;
+  moon.color.copy(G.lin(L.moon)); moon.intensity = L.mi; G.setExposure(L.ex);
+  G.skyU.uTop.value.copy(G.lin(L.top)); G.skyU.uHor.value.copy(G.lin(L.hor)); G.skyU.uGlow.value.copy(G.lin(L.glow));
+  G.U.uWet.value = L.wet; G.U.uCity.value = i === 0 ? 1 : 0; G.U.uFlash.value = 0; G.rain.visible = G.splash.visible = !!L.rain; K.update(0, 0, S0);
+  G.captureEnv([...LV.children.filter(o => o.userData.dyn && o !== ground)]);
   navRebuild();
   const el = document.getElementById('areaTxt'); if(el) el.textContent = L.name;
 }
@@ -1144,7 +928,7 @@ function collidePlayer(p, r, feet){
 }
 // tinggi pijakan di bawah pemain (0 = tanah)
 function floorAt(x, z, r, feet){
-  let f = 0;
+  let f = groundY(x, z);
   for(const b of boxes){
     if(b.h > feet + .05) continue;
     if(x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r) f = Math.max(f, b.h);
@@ -1354,13 +1138,10 @@ const gunModels = [
     return {pump};
   }, -.96, .03)
 ];
-const flashMesh = new THREE.Mesh(new THREE.SphereGeometry(.13,6,6), new THREE.MeshBasicMaterial({color:0xffd27a, transparent:true, opacity:.9}));
-flashMesh.visible = false;
-const flashLight = new THREE.PointLight(0xffb35a, 0, 9, 2);
 let muzzle = gunModels[1].userData.muzzle;
 function showGunModel(i){
   gunModels.forEach((m,j) => m.visible = j === i);
-  muzzle = gunModels[i].userData.muzzle; muzzle.add(flashMesh); muzzle.add(flashLight);
+  muzzle = gunModels[i].userData.muzzle; 
 }
 showGunModel(1);
 
@@ -1373,8 +1154,8 @@ const WEAPONS = [
   {id:'shotgun', name:'Shotgun', cal:'12 gauge', mag:6,  reserve:24,       dmg:15, head:1.6, rate:.85, auto:false, pellets:9,
    spread:.065, move:.012, bloom:0,    bloomMax:0,   recoil:.05,  reload:.5, perShell:true}
 ];
-const torch = new THREE.SpotLight(0xfff1d6, 1.4, 34, .42, .5, 1.6);
-torch.position.set(0,0,0); gun.add(torch); gun.add(torch.target); torch.target.position.set(0,-.2,-10);
+const torch = new THREE.SpotLight(0xffecd0, 3.3, 40, .4, .75, 1.7); torch.shadow.mapSize.set(1024,1024); torch.shadow.camera.near = .5; torch.shadow.camera.far = 32; torch.shadow.bias = -.0015; torch.shadow.normalBias = .03;
+torch.position.set(0,.02,-.75); gun.add(torch); gun.add(torch.target); torch.target.position.set(0,-.2,-10);
 
 /* ---------- karakter utama: penyintas.glb ----------
    Klip kaki & badan diputar AnimationMixer (Idle, Walk, Run, Jump, Victory).
@@ -1391,13 +1172,17 @@ const GRIPS = [
 const heroRoot = new THREE.Group(); heroRoot.rotation.y = Math.PI; player.add(heroRoot);
 const V3 = (x,y,z) => new THREE.Vector3(x,y,z), Q4 = () => new THREE.Quaternion();
 const AX = V3(1,0,0), AY = V3(0,1,0), AZ = V3(0,0,1);
-function loadHero(buf){
+function parseGLB(buf, done){
   // pakai <img> biasa untuk tekstur, bukan ImageBitmap (yang mem-fetch blob: dan bisa diblokir)
   const cib = window.createImageBitmap; try{ window.createImageBitmap = undefined; }catch(e){}
-  new THREE.GLTFLoader().parse(buf, '', g => {
+  new THREE.GLTFLoader().parse(buf, '', done, e => console.warn('Model GLB gagal dibaca', e));
+  window.createImageBitmap = cib;
+}
+function loadHero(buf){
+  parseGLB(buf, g => {
     const bones = {}; let mesh = null;
     g.scene.traverse(o => { if(o.isBone) bones[o.name] = o; if(o.isSkinnedMesh) mesh = o; });
-    mesh.castShadow = true; mesh.frustumCulled = false;
+    mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
     if(mesh.material.map) mesh.material.map.encoding = THREE.LinearEncoding;   // sama dengan warna lain di game ini
     heroRoot.add(g.scene);
     HERO.bones = bones; HERO.rest = {};
@@ -1408,13 +1193,15 @@ function loadHero(buf){
     for(const k in HERO.w){ const a = HERO.mixer.clipAction(THREE.AnimationClip.findByName(g.animations, k)); a.play(); a.setEffectiveWeight(HERO.w[k]); HERO.act[k] = a; }
     for(const m of boxParts) m.visible = false;
     HERO.on = true;
-  }, e => console.warn('Model karakter gagal dibaca', e));
-  window.createImageBitmap = cib;
+  });
 }
 // GLB disimpan sebagai base64 di JSON: file .glb mentah tidak dikirim ke pengunjung tautan publik
-fetch('penyintas.json').then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(j => { const b = atob(j.data), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i); loadHero(u.buffer); })
-  .catch(e => console.warn('Model karakter gagal dimuat, pakai karakter kotak', e));
+let toLoad = 2;
+function loadedOne(){ if(--toLoad > 0) return; const b = $('startBtn'); b.disabled = false; b.textContent = 'MULAI'; }
+const fetchGLB = url => fetch(url).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => { const b = atob(j.data), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i); return u.buffer; });
+fetchGLB('penyintas.json').then(loadHero)
+  .catch(e => console.warn('Model karakter gagal dimuat, pakai karakter kotak', e)).then(loadedOne);
 
 const _m1 = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _h = V3(), _c = V3();
 function frameOf(m, d, h){   // basis ortonormal dari arah d & acuan h
@@ -1532,12 +1319,13 @@ const GRAVITY = 24, JUMP_V = 8.5;   // puncak lompatan ±1,5 m
 const curW = () => WEAPONS[S.wpn], curA = () => S.inv[S.wpn];
 
 /* ---------- audio (sintetis) ---------- */
-let actx = null, muted = false, noiseBuf = null, master = null;
-let volume = 100;                       // persen, 0–100 (100% = paling keras)
-const BASE_GAIN = 2.4;                  // penguat dasar; kompresor menjaga agar tidak pecah
+// suara.js: semua efek disintesis; arah & jarak dihitung dari posisi pemain
+let muted = false, volume = 100;        // persen, 0–100 (100% = paling keras)
+const AU = ZMSuara((x,z) => { const dx = x-S.pos.x, dz = z-S.pos.z, d = Math.hypot(dx,dz); return {d, pan:(dx*Math.cos(S.yaw) - dz*Math.sin(S.yaw))/(d+2)}; });
+const sfx = AU.sfx, initAudio = () => { AU.init(); applyVolume(); };
 try{ const v = localStorage.getItem('zm_vol'); if(v !== null && isFinite(+v)) volume = clamp(+v, 0, 100); }catch(e){}
 function applyVolume(){
-  if(master) master.gain.setTargetAtTime(muted ? 0 : (volume/100)*BASE_GAIN, actx.currentTime, .02);
+  AU.setVolume(volume/100, muted);
   for(const id of ['volA','volB']){ const el = document.getElementById(id); if(el) el.value = volume;
     const o = document.getElementById(id+'Out'); if(o) o.textContent = volume + '%'; }
 }
@@ -1545,60 +1333,6 @@ function setVolume(v, save){
   volume = clamp(Math.round(v/5)*5, 0, 100); applyVolume();
   if(save !== false){ try{ localStorage.setItem('zm_vol', volume); }catch(e){} }
 }
-function initAudio(){
-  if(actx) return;
-  try{
-    actx = new (window.AudioContext||window.webkitAudioContext)();
-    noiseBuf = actx.createBuffer(1, actx.sampleRate*.5, actx.sampleRate);
-    const d = noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
-    const comp = actx.createDynamicsCompressor();
-    comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 6; comp.attack.value = .003; comp.release.value = .15;
-    master = actx.createGain(); master.connect(comp); comp.connect(actx.destination);
-    applyVolume();
-  }catch(e){ actx = null; }
-}
-function noise(dur, freq, vol, type){
-  if(!actx || muted) return;
-  const s = actx.createBufferSource(); s.buffer = noiseBuf;
-  const f = actx.createBiquadFilter(); f.type = type||'lowpass'; f.frequency.value = freq;
-  const g = actx.createGain(); const t = actx.currentTime;
-  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
-  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+dur);
-}
-function tone(freq, dur, vol, type, slide){
-  if(!actx || muted) return;
-  const o = actx.createOscillator(); o.type = type||'sine'; const g = actx.createGain(); const t = actx.currentTime;
-  o.frequency.setValueAtTime(freq,t); if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+dur);
-  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur);
-}
-const sfx = {
-  shot(id){
-    if(id === 'pistol'){ noise(.08,3400,.26); tone(240,.06,.18,'square',90); }
-    else if(id === 'shotgun'){ noise(.34,1300,.6); tone(85,.22,.35,'sawtooth',38);
-      setTimeout(()=>{ noise(.05,1600,.22,'highpass'); setTimeout(()=>noise(.05,1200,.22,'highpass'),120); }, 330); }
-    else { noise(.12,2400,.35); tone(140,.08,.25,'square',50); }
-  },
-  shell(){ noise(.05,1900,.2,'highpass'); },
-  swap(){ noise(.05,2600,.14,'highpass'); tone(500,.04,.05,'square'); },
-  hit(){ tone(1400,.04,.08,'square'); },
-  kill(){ tone(520,.12,.12,'triangle',180); },
-  empty(){ tone(900,.03,.08,'square'); },
-  reload(){ noise(.05,3000,.15,'highpass'); setTimeout(()=>noise(.06,2000,.2,'highpass'),900); },
-  hurt(){ tone(90,.25,.35,'sawtooth',45); },
-  jump(){ noise(.08,900,.18); tone(180,.08,.08,'triangle',260); },
-  land(){ noise(.1,500,.3); tone(70,.1,.2,'sine',45); },
-  groan(){ tone(rand(80,130),.6,.14,'sawtooth',rand(50,70)); },
-  pickup(){ tone(660,.08,.12,'triangle'); setTimeout(()=>tone(990,.1,.12,'triangle'),70); },
-  wave(){ tone(220,.5,.15,'sawtooth',110); },
-  fanfare(){
-    const notes = [[392,0,.18],[523,.18,.18],[659,.36,.18],[784,.54,.45],[659,.99,.16],[784,1.15,.9]];
-    for(const [f,t,d] of notes) setTimeout(()=>{ tone(f,d+.1,.16,'square'); tone(f/2,d+.1,.12,'triangle'); }, t*1000);
-    setTimeout(()=>{ for(const f of [523,659,784,1047]) tone(f,1.4,.07,'triangle'); }, 1150);
-  },
-  launch(){ noise(.5,1400,.06,'bandpass'); tone(300,.5,.03,'sine',900); },
-  boom(){ noise(.6,700,.35); tone(60,.4,.25,'sine',30); setTimeout(()=>noise(.8,5000,.07,'highpass'), 120); }
-};
 
 /* ---------- zombie ---------- */
 const TYPES = {
@@ -1608,13 +1342,90 @@ const TYPES = {
   tank:  {hp:420, speed:1.6, scale:1.48, wide:1.35, skin:0x6f6a58, cloth:0x5a2a22, dmg:28, score:500, r:.36, name:'Raksasa'}
 };
 const zombies = [];
+/* ---------- model zombie (GLB ber-tulang) ----------
+   Tiap jenis yang punya berkas di sini memakai model; jenis lain tetap memakai karakter kotak.
+   Menambah jenis baru cukup menambah satu baris, asalkan nama tulang & klipnya sama. */
+const ZFILES = {walker:'zombie_walker.json'};
+const ZMODEL = {};
+// Pelari & raksasa belum punya berkas sendiri: pinjam tubuh pejalan, dibentuk ulang lewat skala tulang & warna.
+// Begitu berkasnya ditambahkan di ZFILES, bentuk pinjaman ini otomatis tidak dipakai.
+const ZSHAPE = {
+  runner:{tint:[.78,.86,.98], root:[.9,1,.9], bones:{}, lean:.34},
+  tank:  {tint:[.80,.74,.62], root:[1.22,1,1.24], bones:{Chest:1.22, Head:.74, LeftUpperArm:1.18, RightUpperArm:1.18, LeftLowerArm:1.2, RightLowerArm:1.2}, lean:.2}
+};
+const ZSTRIDE = 1.45;   // meter per satu putaran klip Walk
+// kotak tembak tak terlihat yang menempel di tulang: [tulang, sampai tulang, lebar, tebal, tambahan panjang, kepala?]
+const ZHIT = [['Hips','Chest',.36,.24,.06],['Chest','Neck',.42,.26,.04],['Head',null,.22,.25,0,true]];
+for(const s of ['Left','Right']) ZHIT.push([s+'UpperArm',s+'LowerArm',.12,.12,0],[s+'LowerArm',s+'Fingers',.1,.1,.08],[s+'UpperLeg',s+'LowerLeg',.18,.19,0],[s+'LowerLeg',s+'Foot',.15,.16,.12]);
+const hitMat = new THREE.MeshBasicMaterial();
+function cloneRig(src){   // salin model + tulang; geometri dan tekstur dipakai bersama
+  const map = new Map(), out = src.clone(true);
+  (function walk(a,b){ map.set(a,b); a.children.forEach((c,i) => walk(c, b.children[i])); })(src, out);
+  src.traverse(o => { if(o.isSkinnedMesh) map.get(o).bind(new THREE.Skeleton(o.skeleton.bones.map(b => map.get(b)), o.skeleton.boneInverses), o.bindMatrix); });
+  return out;
+}
+function rigify(z){   // ganti kotak-kotak dengan model
+  const own = ZMODEL[z.type], M = own || ZMODEL.walker, shape = own ? null : ZSHAPE[z.type]; if(!M || z.rig || z.dead) return;
+  while(z.g.children.length) z.g.remove(z.g.children[0]);
+  z.mats.forEach(m => m.dispose());
+  const root = cloneRig(M.scene), bones = {}; let mesh = null;
+  root.traverse(o => { if(o.isBone) bones[o.name] = o; if(o.isSkinnedMesh) mesh = o; });
+  mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+  mesh.material = mesh.material.clone(); const t = rand(.82,1.12), tc = shape ? shape.tint : [1,1,1]; mesh.material.color.setRGB(t*rand(.9,1.1)*tc[0], t*tc[1], t*rand(.88,1.08)*tc[2]);
+  z.mats = [mesh.material, mesh.material]; z.parts = [];
+  for(const [a,b,w,d,ex,head] of ZHIT){
+    const v = b ? M.rest[b].clone().sub(M.rest[a]) : V3(0,.24,0), len = v.length() + ex;
+    const m = new THREE.Mesh(BG(w,+len.toFixed(3),d), hitMat); m.visible = false;   // tetap kena raycast, tidak digambar
+    m.position.copy(v).multiplyScalar(.5*len/v.length()); m.quaternion.setFromUnitVectors(AY, v.normalize());
+    if(head) m.position.z = .02;
+    m.userData = {z, head:!!head}; bones[a].add(m); z.parts.push(m);
+  }
+  root.scale.setScalar(rand(.95,1.05)); z.g.add(root); z.bones = bones; z.lean = shape ? shape.lean : 0;
+  if(shape){ root.scale.x *= shape.root[0]; root.scale.z *= shape.root[2]; for(const b in shape.bones) if(bones[b]) bones[b].scale.setScalar(shape.bones[b]); }
+  const mixer = new THREE.AnimationMixer(root), act = {};
+  for(const c of M.clips){ const a = mixer.clipAction(c); a.play(); a.setEffectiveWeight(0); act[c.name] = a; }
+  z.rig = {mixer, act, atkW:0, atkT:0, walkW:0, phase:Math.random(), idle:Math.random()*3, die:Math.random() < .6 ? 'DeathBack' : 'DeathFront'};
+  animZombie(z, 0, 0);
+}
+function animZombie(z, dt, v){   // v = kecepatan nyata (m/dtk)
+  const r = z.rig, A = r.act, dur = n => A[n].getClip().duration;
+  const w = {Idle:0, Walk:0, Attack:0, DeathBack:0, DeathFront:0};
+  if(z.dead){
+    const k = Math.min(1, z.deadT/.12); w[r.die] = k; A[r.die].time = Math.min(1, z.deadT/.85)*dur(r.die)*.999;
+    w.Walk = (1-k)*(1-r.atkW); w.Attack = (1-k)*r.atkW;
+  } else {
+    if(z.atk > 0){ r.atkT = 1 - z.atk/.45; r.atkW = Math.min(1, r.atkW + dt*9); }
+    else { r.atkT = Math.min(1, r.atkT + dt*2); r.atkW = Math.max(0, r.atkW - dt*3); }
+    r.walkW = lerp(r.walkW, clamp(v/.8, 0, 1), Math.min(1, dt*8));
+    r.phase = (r.phase + v*dt/ZSTRIDE/z.cfg.scale) % 1; r.idle = (r.idle + dt) % dur('Idle');
+    w.Attack = r.atkW; w.Walk = (1-r.atkW)*r.walkW; w.Idle = (1-r.atkW)*(1-r.walkW);
+  }
+  A.Walk.time = r.phase*dur('Walk'); A.Idle.time = r.idle; A.Attack.time = r.atkT*dur('Attack')*.999;
+  for(const n in w){ A[n].enabled = true; A[n].setEffectiveWeight(w[n]); }
+  r.mixer.update(0);
+  if(!z.dead && z.bones){   // sentakan saat tertembak + condong badan
+    const B = z.bones; z.hitX = lerp(z.hitX||0, 0, Math.min(1, dt*9)); z.hitZ = lerp(z.hitZ||0, 0, Math.min(1, dt*9)); z.nod = lerp(z.nod||0, 0, Math.min(1, dt*7));
+    B.Spine && B.Spine.quaternion.premultiply(_zq.setFromEuler(_ze.set(z.lean*.6 - z.hitX, z.hitZ*.8, 0))); B.Chest.quaternion.premultiply(_zq.setFromEuler(_ze.set(z.lean*.4 - z.hitX*.7, z.hitZ, z.hitZ*.4)));
+    B.Head.quaternion.premultiply(_zq.setFromEuler(_ze.set(-z.lean*.8 - z.nod, Math.sin(z.phase*.31)*.22, Math.sin(z.phase*.43)*.26)));
+  }
+}
+const _zq = new THREE.Quaternion(), _ze = new THREE.Euler();
+function loadZombie(type, buf){
+  parseGLB(buf, g => {
+    const M = {scene:g.scene, clips:g.animations, rest:{}};
+    g.scene.updateMatrixWorld(true);
+    g.scene.traverse(o => { if(o.isBone) M.rest[o.name] = V3().setFromMatrixPosition(o.matrixWorld); if(o.isMesh && o.material.map) o.material.map.encoding = THREE.LinearEncoding; });
+    ZMODEL[type] = M; for(const z of zombies) rigify(z);
+  });
+}
+for(const t in ZFILES) fetchGLB(ZFILES[t]).then(b => loadZombie(t, b)).catch(e => console.warn('Model zombie gagal dimuat, pakai kotak', e)).then(loadedOne);
 const geoCache = {};
-const G = (w,h,d) => geoCache[w+'_'+h+'_'+d] || (geoCache[w+'_'+h+'_'+d] = new THREE.BoxGeometry(w,h,d));
+const BG = (w,h,d) => geoCache[w+'_'+h+'_'+d] || (geoCache[w+'_'+h+'_'+d] = new THREE.BoxGeometry(w,h,d));
 
 function makeZombie(type, x, z){
   const c = TYPES[type];
-  const mul = 1 + (S.wave-1)*.06;
-  const z0 = {type, cfg:c, hp:c.hp*mul, maxHp:c.hp*mul, speed:c.speed*(1+Math.min(.35,(S.wave-1)*.04))*rand(.9,1.1),
+  const lv = Math.max(1, danger()), mul = 1 + (lv-1)*.06;
+  const z0 = {type, cfg:c, hp:c.hp*mul, maxHp:c.hp*mul, speed:c.speed*(1+Math.min(.35,(lv-1)*.04))*rand(.9,1.1),
     pos:new THREE.Vector3(x,0,z), dead:false, deadT:0, atk:0, atkCd:rand(.3,.8), phase:Math.random()*6, flash:0,
     groanT:rand(2,7), parts:[], r:c.r*c.scale,
     dirX:0, dirZ:1, navT:0, los:false, stuckT:0, unstick:0, side:1};
@@ -1627,37 +1438,41 @@ function makeZombie(type, x, z){
   const wide = c.wide;
   // badan sedikit membungkuk ke depan (+Z = arah hadap zombie)
   const body = new THREE.Group(); body.position.set(0,.9,0); body.rotation.x = .12; g.add(body);
-  add(G(.4*wide,.56,.24), cloth, 0,.29,0, body);                 // badan 0,9–1,46 m
-  add(G(.38*wide,.12,.22), skin, 0,.04,0, body);                 // pinggang robek
+  add(BG(.4*wide,.56,.24), cloth, 0,.29,0, body);                 // badan 0,9–1,46 m
+  add(BG(.38*wide,.12,.22), skin, 0,.04,0, body);                 // pinggang robek
   const headG = new THREE.Group(); headG.position.set(0,.6,.04); body.add(headG);
-  add(G(.07,.06,.07), skin, 0,0,0, headG);                       // leher
-  add(G(.22,.25,.23), skin, 0,.155,0, headG, true);              // kepala ±1,75 m
-  add(G(.23,.06,.24), cloth, 0,.26,-.01, headG, true);           // rambut kusut
+  add(BG(.07,.06,.07), skin, 0,0,0, headG);                       // leher
+  add(BG(.22,.25,.23), skin, 0,.155,0, headG, true);              // kepala ±1,75 m
+  add(BG(.23,.06,.24), cloth, 0,.26,-.01, headG, true);           // rambut kusut
   const eyeMat = new THREE.MeshBasicMaterial({color:0xff3a20});
-  for(const ex of [-.05,.05]){ const e = new THREE.Mesh(G(.04,.025,.01), eyeMat); e.position.set(ex,.17,.118); headG.add(e); }
-  const mouth = new THREE.Mesh(G(.08,.03,.01), new THREE.MeshBasicMaterial({color:0x2a0a08})); mouth.position.set(0,.08,.118); headG.add(mouth);
+  for(const ex of [-.05,.05]){ const e = new THREE.Mesh(BG(.04,.025,.01), eyeMat); e.position.set(ex,.17,.118); headG.add(e); }
+  const mouth = new THREE.Mesh(BG(.08,.03,.01), new THREE.MeshBasicMaterial({color:0x2a0a08})); mouth.position.set(0,.08,.118); headG.add(mouth);
   const limbZ = (px,py,len,mat,w,parent) => { const p = new THREE.Group(); p.position.set(px,py,0); (parent||g).add(p);
-    add(G(w,len,w), mat, 0,-len/2,0, p); return p; };
+    add(BG(w,len,w), mat, 0,-len/2,0, p); return p; };
   z0.legL = limbZ(-.1*wide,.9,.88,cloth,.15*wide); z0.legR = limbZ(.1*wide,.9,.88,cloth,.15*wide);
   z0.armL = limbZ(-.25*wide,.53,.66,skin,.11*wide,body); z0.armR = limbZ(.25*wide,.53,.66,skin,.11*wide,body);
   z0.head = headG;
   g.scale.setScalar(c.scale);
-  scene.add(g); z0.g = g; zombies.push(z0);
+  scene.add(g); z0.g = g; zombies.push(z0); rigify(z0);
   return z0;
 }
 
 function pickType(){
-  const w = S.wave, r = Math.random();
-  if(w >= 3 && r < Math.min(.18, .06 + (w-3)*.025)) return 'tank';
-  if(w >= 2 && r < Math.min(.55, .2 + (w-2)*.06)) return 'runner';
+  const w = S.wave, d = danger(), r = Math.random();   // jenis baru muncul menurut nomor gelombang, porsinya menurut bahaya
+  if(w >= 3 && r < Math.min(.18, .06 + Math.max(0,d-3)*.025)) return 'tank';
+  if(w >= 2 && r < Math.min(.55, .2 + Math.max(0,d-2)*.06)) return 'runner';
   return 'walker';
 }
+// muncul di luar pandangan: di belakang pemain, terhalang bangunan, atau jauh di dalam kabut
 function spawnZombie(){
-  for(let t=0;t<30;t++){
-    const a = Math.random()*Math.PI*2, d = rand(30,44);
+  const fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw);
+  for(let t=0;t<40;t++){
+    const a = Math.random()*Math.PI*2, d = rand(19,42);
     const x = clamp(S.pos.x + Math.cos(a)*d, -ARENA+2, ARENA-2), z = clamp(S.pos.z + Math.sin(a)*d, -ARENA+2, ARENA-2);
-    if(Math.hypot(x-S.pos.x,z-S.pos.z) < 20 || pointBlocked(x,z,1)) continue;
-    if(!isFinite(NAV.dist[cellOf(z)*NAV.n + cellOf(x)])) continue;   // hanya di titik yang punya jalan ke pemain
+    const dx = x-S.pos.x, dz = z-S.pos.z, L = Math.hypot(dx,dz);
+    if(L < 17 || pointBlocked(x,z,1)) continue;
+    if(t < 32 && (dx*fx+dz*fz)/L > .35 && L < 38 && segClear(S.pos.x,S.pos.z,x,z,0)) continue;
+    const nd = NAV.dist[cellOf(z)*NAV.n + cellOf(x)]; if(!isFinite(nd) || (t < 32 && nd > 60)) continue;   // hanya di titik yang punya jalan ke pemain
     makeZombie(pickType(), x, z); return true;
   }
   return false;
@@ -1675,37 +1490,39 @@ function dropPickup(pos){
   const g = new THREE.Group(); g.position.set(pos.x,.45,pos.z);
   const box = new THREE.Mesh(new THREE.BoxGeometry(.5,.32,.36), type==='ammo'?ammoMat:medMat); g.add(box);
   if(type==='med'){ for(const [w,h] of [[.3,.08],[.08,.3]]){ const c = new THREE.Mesh(new THREE.BoxGeometry(w,h,.37), crossMat); g.add(c);} }
-  const glow = new THREE.PointLight(type==='ammo'?0xe2a23b:0xff4a3a, .8, 4, 2); g.add(glow);
-  scene.add(g); pickups.push({g,type,t:0});
+  const y = groundY(pos.x,pos.z), halo = G.halo(0,.1,0, type==='ammo'?0xffb43a:0xff5040, 1.7, .5); g.add(halo);
+  scene.add(g); pickups.push({g,type,t:0,y,l:G.addLight(pos.x,.8+y,pos.z,type==='ammo'?0xffb43a:0xff4a3a,1.3,5)});
 }
 
 /* ---------- efek ---------- */
-const particles = [];
-const bloodMat = new THREE.MeshBasicMaterial({color:0x6a0f0a});
-const sparkMat = new THREE.MeshBasicMaterial({color:0xffd27a});
-const dustMat = new THREE.MeshBasicMaterial({color:0x8a8a80});
-const pGeo = new THREE.BoxGeometry(.07,.07,.07);
-function burst(p, mat, n, speed){
-  for(let i=0;i<n;i++){
-    const m = new THREE.Mesh(pGeo, mat); m.position.copy(p); scene.add(m);
-    particles.push({m, v:new THREE.Vector3(rand(-1,1),rand(.2,1.4),rand(-1,1)).multiplyScalar(speed), life:rand(.35,.7)});
-  }
-}
-const tracers = [];
-const tracerMat = new THREE.LineBasicMaterial({color:0xffe0a0, transparent:true, opacity:.9});
-function tracer(a,b){
-  const geo = new THREE.BufferGeometry().setFromPoints([a,b]);
-  const l = new THREE.Line(geo, tracerMat.clone()); scene.add(l); tracers.push({l, life:.06});
-}
-const decals = [];
-const decalMat = new THREE.MeshBasicMaterial({color:0x111111, transparent:true, opacity:.7, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2});
-const decalGeo = new THREE.PlaneGeometry(.14,.14);
-function bulletHole(hit){
-  if(!hit.face) return;
-  const m = new THREE.Mesh(decalGeo, decalMat);
-  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-  m.position.copy(hit.point).addScaledVector(n,.01); m.lookAt(hit.point.clone().add(n));
-  scene.add(m); decals.push(m); if(decals.length > 80) scene.remove(decals.shift());
+// partikel ada di grafis.js (G.FX); di sini: noda, lubang peluru, selongsong, ledakan
+const FX = G.FX, M4 = new THREE.Matrix4(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+function decalSet(n, mat){ const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1), mat, n); m.frustumCulled = false; m.receiveShadow = true; m.renderOrder = 1; scene.add(m);
+  const o = {m, i:0, n, grow:[], put(p, nrm, size, spin, slow){ const k = o.i; o.i = (o.i+1)%n; _q.setFromUnitVectors(AZ, nrm).multiply(_q2.setFromAxisAngle(AZ, spin)); const d = {k, p:p.clone().addScaledVector(nrm,.012+k*.00004), q:_q.clone(), s:size, t:0, slow:slow||0}; o.grow = o.grow.filter(g => g.k !== k); if(slow) o.grow.push(d); o.set(d, slow ? .15 : 1); },
+    set(d, f){ m.setMatrixAt(d.k, M4.compose(d.p, d.q, _s.setScalar(d.s*f))); m.instanceMatrix.needsUpdate = true; },
+    clear(){ o.grow.length = 0; M4.makeScale(0,0,0); for(let i=0;i<n;i++) m.setMatrixAt(i, M4); m.instanceMatrix.needsUpdate = true; } }; o.clear(); return o; }
+const decalMat = o => new THREE.MeshStandardMaterial(Object.assign({transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-3, polygonOffsetUnits:-3}, o));
+const splatTex = canvasTex(256,256,(g,w) => { g.fillStyle = '#fff'; for(let i=0;i<90;i++){ const a = Math.random()*6.3, r = Math.pow(Math.random(),1.5)*112, q = (1-r/140)*rand(6,34); g.beginPath(); g.ellipse(128+Math.cos(a)*r,128+Math.sin(a)*r,q,q*rand(.5,1),a,0,7); g.fill(); } });
+const holeTex = canvasTex(64,64,(g) => { const r = g.createRadialGradient(32,32,0,32,32,30); r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(.3,'rgba(255,255,255,.95)'); r.addColorStop(.42,'rgba(255,255,255,.35)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0,0,64,64); });
+const bloodD = decalSet(IS_TOUCH ? 50 : 130, decalMat({map:splatTex, color:0x5a0806, roughness:.16, opacity:.93})), holeD = decalSet(90, decalMat({map:holeTex, color:0x0a0a0a, opacity:.9})), scorchD = decalSet(14, decalMat({map:G.dotTex, color:0x040404, opacity:.95}));
+const groundN = new THREE.Vector3(0,1,0);
+const bloodAt = (x,z,size,slow) => bloodD.put(_p.set(x, groundY(x,z)+.004, z), groundN, size, Math.random()*6.3, slow);
+const landBlood = o => { if(Math.random() < .5) bloodAt(o.x, o.z, rand(.12,.34)); };
+function bulletHole(hit){ if(!hit.face || hit.object.userData.barrel) return; const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld); holeD.put(hit.point, n, rand(.1,.15), Math.random()*6.3); }
+function tracer(a, b){ const d = b.clone().sub(a), L = d.length(); if(L < 2) return; d.divideScalar(L); const v = 190;
+  G.PA.add({x:a.x+d.x, y:a.y+d.y, z:a.z+d.z, vx:d.x*v, vy:d.y*v, vz:d.z*v, rot:0, s0:.035, s1:.03, st:.014, life:Math.max(.02,(L-1.5)/v), a:1, r:5.5, gr:3, b:1.1, f:1, fin:.001}); }
+// selongsong peluru
+const caseGeo = new THREE.CylinderGeometry(.007,.007,.036,6), caseMat = new THREE.MeshStandardMaterial({color:0xd8a544, roughness:.25, metalness:.85}), shellMat = new THREE.MeshStandardMaterial({color:0xb02a20, roughness:.5}), casings = [];
+function ejectCase(big){ if(IS_TOUCH && casings.length > 8) return; const m = new THREE.Mesh(caseGeo, big ? shellMat : caseMat); if(big) m.scale.set(1.7,1.7,1.7); gun.localToWorld(m.position.set(.04,.05,-.2)); const r = rand(1.6,2.6); scene.add(m);
+  casings.push({m, v:new THREE.Vector3(Math.cos(S.yaw)*r+rand(-.3,.3), rand(1.6,2.5), -Math.sin(S.yaw)*r+rand(-.3,.3)), w:rand(12,26), t:0, b:0}); if(casings.length > 36) scene.remove(casings.shift().m); }
+function shake(k){ S.trauma = Math.min(1, (S.trauma||0) + k); }
+function explode(b){
+  if(b.dead) return; b.dead = true; const c = V3(b.x, b.y+.6, b.z); LV.remove(b.g); const bi = boxes.indexOf(b.box); if(bi >= 0) boxes.splice(bi,1); const si = solidMeshes.indexOf(b.mesh); if(si >= 0) solidMeshes.splice(si,1); K.dyn.barrels.splice(K.dyn.barrels.indexOf(b),1); navRebuild(); buildFlow(S.pos.x, S.pos.z);
+  FX.boom(c); G.flashLight(1, c.clone().setY(2.2), 0xff8a3a, 16, 30, .7); sfx.boom(b.x, b.z); scorchD.put(_p.set(b.x, b.y+.006, b.z), groundN, 6, 0);
+  const pd = Math.hypot(S.pos.x-b.x, S.pos.z-b.z); shake(clamp(1.15-pd/26, 0, 1));
+  for(const z of zombies){ if(z.dead) continue; const dx = z.pos.x-b.x, dz = z.pos.z-b.z, d = Math.hypot(dx,dz)||.1; if(d < 7){ const k = 1-d/7; z.kx = dx/d*k*13; z.kz = dz/d*k*13; damageZombie(z, 330*k+40, c.clone().set(z.pos.x,1.1,z.pos.z), false, V3(dx/d,.5,dz/d)); } }
+  if(pd < 5.5 && S.state === 'playing'){ hurtPlayer(46*(1-pd/5.5), b.x, b.z); }
+  for(const o of K.dyn.barrels.slice()) if(Math.hypot(o.x-b.x,o.z-b.z) < 5) setTimeout(() => { if(K.dyn.barrels.includes(o)) explode(o); }, rand(120,320));
 }
 
 /* ---------- HUD ---------- */
@@ -1904,23 +1721,24 @@ const fadeEl = document.getElementById('fade');
 function fadeTo(a){ fadeEl.style.opacity = a; }
 function clearTransient(){
   for(const z of zombies) scene.remove(z.g); zombies.length = 0;
-  for(const p of pickups) scene.remove(p.g); pickups.length = 0;
-  for(const p of particles) scene.remove(p.m); particles.length = 0;
-  for(const d of decals) scene.remove(d); decals.length = 0;
+  for(const p of pickups){ scene.remove(p.g); G.removeLight(p.l); } pickups.length = 0;
+  G.PA.clear(); G.PB.clear(); bloodD.clear(); holeD.clear(); scorchD.clear(); for(const c of casings) scene.remove(c.m); casings.length = 0;
 }
 function swapArea(){
   const next = (levelIdx + 1) % LEVELS.length;
   clearTransient();
+  S.areaEnd = S.wave + LEVELS[next].n;
   loadLevel(next, next === 0 ? levelCycle + 1 : levelCycle);
   S.pos.set(0,0,0); S.vel.set(0,0,0); Object.assign(S, {vy:0, grounded:true, camY:0, yaw:0, pitch:-.08});
   S.hp = Math.min(100, S.hp + 25);
-  NAV.pc = -1; NAV.t = 0; buildFlow(0, 0);
-  banner(LEVELS[next].name.toUpperCase(), 'Darah +25 · bertahan 2 gelombang', 3.2);
+  NAV.pc = -1; NAV.t = 0; buildFlow(0, 0); applyEnv();
+  banner(LEVELS[next].name.toUpperCase(), `Darah +25 · bertahan ${LEVELS[next].n} gelombang`, 3.2);
 }
-const FINAL_WAVE = 8;
+const FINAL_WAVE = LEVELS.reduce((a,l) => a + l.n, 0);
+// tingkat bahaya 1..8: naik lebih landai daripada nomor gelombang, supaya gelombang terakhir tidak jadi lebih berat walau jumlahnya bertambah
+const danger = () => S.wave <= FINAL_WAVE ? 1 + (S.wave-1)*7/(FINAL_WAVE-1) : 8 + S.wave - FINAL_WAVE;
 /* ---- kembang api ---- */
 const fireworks = [];
-const fwLight = new THREE.PointLight(0xffffff, 0, 90, 1.5); scene.add(fwLight);
 const sparkTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
   const gr = g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.25,'rgba(255,255,255,.85)'); gr.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
@@ -1945,16 +1763,15 @@ function burstFirework(pos, color){
   const mat = new THREE.PointsMaterial({color, map:sparkTex, size:.7, transparent:true, opacity:1, blending:THREE.AdditiveBlending, depthWrite:false, fog:false});
   const pts = new THREE.Points(geo, mat); scene.add(pts);
   fireworks.push({kind:'burst', m:pts, vel, life:2.2, max:2.2});
-  fwLight.position.copy(pos); fwLight.color.setHex(color); fwLight.intensity = 4;
-  sfx.boom();
+  G.flashLight(1, pos, color, 7, 80, .8);
+  sfx.fwBoom();
 }
 function updateFireworks(dt){
-  fwLight.intensity = Math.max(0, fwLight.intensity - dt*5);
   for(let i=fireworks.length-1;i>=0;i--){
     const f = fireworks[i];
     if(f.kind === 'rocket'){
       f.m.position.y += f.vy*dt; f.m.position.x += Math.sin(f.m.position.y)*dt*.6;
-      if(Math.random() < .6) burst(f.m.position, sparkMat, 1, .6);
+      if(Math.random() < .6) FX.sparks(f.m.position, 1, .6);
       if(f.m.position.y >= f.top){ burstFirework(f.m.position.clone(), f.color); scene.remove(f.m); f.m.geometry.dispose(); f.m.material.dispose(); fireworks.splice(i,1); }
     } else {
       f.life -= dt;
@@ -1969,7 +1786,7 @@ function updateFireworks(dt){
 }
 function clearFireworks(){
   for(const f of fireworks){ scene.remove(f.m); f.m.geometry.dispose(); f.m.material.dispose(); }
-  fireworks.length = 0; fwLight.intensity = 0;
+  fireworks.length = 0;
 }
 const fmtTime = t => { const m = Math.floor(t/60), s = Math.floor(t%60); return m + ':' + String(s).padStart(2,'0'); };
 function victory(){
@@ -2015,22 +1832,22 @@ function continueEndless(){
 }
 function resetGame(){
   clearTransient();
-  if(levelIdx !== 0 || levelCycle !== 0) loadLevel(0, 0);
+  if(levelIdx !== 0 || levelCycle !== 0 || S.dirty){ loadLevel(0, 0); applyEnv(); } S.dirty = true;   // muat ulang supaya drum yang meledak kembali
   S.swapPhase = 0; fadeTo(0);
   Object.assign(S, {hp:100, stamina:100, wpn:1, prevWpn:0, switchT:0, inv:WEAPONS.map(w => ({mag:w.mag, reserve:w.reserve})),
     reload:0, fireCd:0, bloom:0, ads:0,
-    wave:0, toSpawn:0, spawnCd:0, intermission:2.5, between:true, score:0, kills:0, hurt:0, yaw:0, pitch:-.08, recoil:0,
+    wave:0, areaEnd:LEVELS[0].n, toSpawn:0, spawnCd:0, intermission:2.5, between:true, score:0, kills:0, hurt:0, yaw:0, pitch:-.08, recoil:0,
     endless:false, time:0, heads:0, winT:0});
   gun.visible = true; clearFireworks(); $('hud').classList.remove('cele');
   holdPose(); camera.fov = 70; camera.updateProjectionMatrix();
   S.pos.set(0,0,0); S.vel.set(0,0,0); Object.assign(S, {vy:0, grounded:true, coyote:0, jumpBuf:0, landT:0, camY:0});
   NAV.pc = -1; NAV.t = 0; buildFlow(0, 0);
-  hud.feed.innerHTML = ''; trigger = false;
+  hud.feed.innerHTML = ''; trigger = false; S.trauma = S.slowmo = S.kick = 0; for(const d of dirs) d.e.remove(); dirs.length = 0; G.comp.uLow.value = G.comp.uHurt.value = 0;
   showGunModel(1); renderSlots();
   banner(LEVELS[0].name.toUpperCase(), 'Gelombang pertama datang', 2.4);
 }
 function startGame(){
-  initAudio(); if(actx && actx.state === 'suspended') actx.resume();
+  initAudio();
   goFullscreen();
   resetGame(); S.state = 'playing'; showCard(null); requestLock(); lastMX = null;
 }
@@ -2047,17 +1864,17 @@ function gameOver(){
 for(const id of ['volA','volB']){
   $(id).addEventListener('input', e => { muted = false; setVolume(+e.target.value); });
   $(id+'Test').addEventListener('click', () => {
-    initAudio(); if(actx && actx.state === 'suspended') actx.resume();
+    initAudio();
     muted = false; applyVolume();
-    sfx.shot('ak'); setTimeout(()=>sfx.shot('shotgun'), 220); setTimeout(()=>sfx.groan(), 650);
+    sfx.shot('ak'); setTimeout(()=>sfx.shot('shotgun'), 260); setTimeout(()=>sfx.groan(S.pos.x+3, S.pos.z-3), 900);
   });
 }
 applyVolume();
 $('startBtn').onclick = startGame; $('againBtn').onclick = startGame; $('winAgainBtn').onclick = startGame; $('endlessBtn').onclick = continueEndless; $('resumeBtn').onclick = resume;
 
 function nextWave(){
-  S.wave++; S.toSpawn = 6 + S.wave*4; S.spawnCd = .5;
-  banner('GELOMBANG ' + S.wave, S.toSpawn + ' zombie mendekat', 2.6); sfx.wave();
+  sfx.wave(); S.wave++; S.toSpawn = 6 + Math.round(danger()*4); S.spawnCd = .5;
+  banner('GELOMBANG ' + S.wave, S.toSpawn + ' zombie mendekat', 3);
   if(S.wave > 1){ S.inv[1].reserve += 30; S.inv[2].reserve += 6; feed('Bonus gelombang: +30 AK, +6 shotgun'); }
 }
 
@@ -2082,7 +1899,6 @@ function tickReload(dt){
 const ray = new THREE.Raycaster();
 const camRay = new THREE.Raycaster();
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
-let flashT = 0;
 function currentSpread(){
   const w = curW(), moving = Math.hypot(S.vel.x,S.vel.z) > .5;
   let s = w.spread + (moving ? w.move : 0) + S.bloom;
@@ -2095,13 +1911,14 @@ function shoot(){
   if(am.mag <= 0){ sfx.empty(); S.fireCd = .25; trigger = false; if(am.reserve > 0) startReload(); return; }
   am.mag--; S.fireCd = w.rate; trigger = false; sfx.shot(w.id);
   S.bloom = Math.min(S.bloom + w.bloom, w.bloomMax);
-  S.recoil += w.recoil;
-  flashT = w.pellets > 1 ? .07 : .05;
+  S.recoil += w.recoil; S.yaw += rand(-1,1)*w.recoil*.12; S.kick = Math.min(1, (S.kick||0) + (w.pellets > 1 ? .9 : .32)); shake(w.pellets > 1 ? .24 : .07);
   const spread = currentSpread();
   const k = Math.tan(spread) / Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   const targets = solidMeshes.concat(ground);
   for(const z of zombies) if(!z.dead) targets.push(...z.parts);
-  const from = muzzle.getWorldPosition(tmpV2).clone();
+  const from = muzzle.getWorldPosition(tmpV2).clone(), aimD = V3(-Math.sin(S.yaw)*Math.cos(S.pitch), Math.sin(S.pitch), -Math.cos(S.yaw)*Math.cos(S.pitch));
+  FX.muzzle(from, aimD, w.pellets > 1); G.flashLight(0, from.clone().addScaledVector(aimD,.5), 0xffa850, w.pellets > 1 ? 8 : 5, 15, .07);
+  if(w.pellets > 1) setTimeout(() => ejectCase(true), 380); else ejectCase(false);
   const dmgMap = new Map();
   ray.near = camDistNow + .3; ray.far = w.pellets > 1 ? 45 : 120;
   for(let p=0; p<w.pellets; p++){
@@ -2117,32 +1934,47 @@ function shoot(){
         const head = h.object.userData.head;
         let d = w.dmg * (head ? w.head : 1);
         if(w.pellets > 1) d *= clamp(1 - (h.distance - 8)/22, .25, 1);   // damage shotgun turun dengan jarak
-        const e = dmgMap.get(z) || {dmg:0, head:false, point:h.point};
+        const e = dmgMap.get(z) || {dmg:0, head:false, point:h.point, dir:ray.ray.direction.clone()};
         e.dmg += d; e.head = e.head || head; dmgMap.set(z, e);
       } else {
-        burst(h.point, h.object === ground ? dustMat : sparkMat, w.pellets > 1 ? 1 : 4, 2.5);
-        if(p < 4) bulletHole(h);
+        const br = h.object.userData.barrel, floor = h.object === ground || h.object.userData.flat, n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : groundN;
+        if(floor){ if(G.U.uWet.value) FX.water(h.point, w.pellets > 1 ? 3 : 8, 1); FX.dust(h.point, 2, 1); } else { FX.sparks(h.point, w.pellets > 1 ? 3 : 7, 3.2, n); FX.dust(h.point, w.pellets > 1 ? 1 : 3, 1); }
+        if(p < 2) sfx.impact(h.point.x, h.point.z, !floor);
+        if(br){ br.hp -= w.dmg; if(br.hp <= 0){ explode(br); break; } }
+        if(p < 6) bulletHole(h);
       }
     } else end = ray.ray.at(w.pellets > 1 ? 45 : 80, new THREE.Vector3());
     tracer(from, end);
   }
-  for(const [z, e] of dmgMap) if(!z.dead) damageZombie(z, e.dmg, e.point, e.head);
+  for(const [z, e] of dmgMap) if(!z.dead) damageZombie(z, e.dmg, e.point, e.head, e.dir);
   if(w.pellets > 1){   // dorong zombie yang kena tembakan shotgun
     for(const [z] of dmgMap){ const dx = z.pos.x - S.pos.x, dz = z.pos.z - S.pos.z, d = Math.hypot(dx,dz)||1;
-      if(d < 10){ z.pos.x += dx/d*.5; z.pos.z += dz/d*.5; } }
+      if(d < 12){ z.kx = dx/d*6*(1-d/14); z.kz = dz/d*6*(1-d/14); } }
   }
   if(am.mag === 0 && am.reserve > 0) setTimeout(()=>{ if(S.state==='playing') startReload(); }, w.pellets > 1 ? 500 : 150);
 }
-function damageZombie(z, dmg, point, head){
-  z.hp -= dmg; z.flash = .08;
-  burst(point, bloodMat, head ? 10 : 5, 3);
+function damageZombie(z, dmg, point, head, dir){
+  if(z.dead) return;
+  const heavy = z.type === 'tank' ? .3 : 1, side = dir ? dir.x*Math.cos(z.g.rotation.y) - dir.z*Math.sin(z.g.rotation.y) : 0;
+  z.hp -= dmg; z.flash = .06; z.hitX = Math.min(.8, (z.hitX||0) + .3*heavy); z.hitZ = clamp((z.hitZ||0) + side*.5*heavy + rand(-.12,.12), -.7, .7); if(head) z.nod = .7*heavy; z.slowT = .22*heavy;
+  FX.blood(point, head ? 15 : 9, dir, head ? 1.25 : 1, landBlood);
+  if(Math.random() < .55) bloodAt(z.pos.x+rand(-.5,.5)+(dir?dir.x*.7:0), z.pos.z+rand(-.5,.5)+(dir?dir.z*.7:0), rand(.35,.8));
   if(z.hp <= 0){
-    z.dead = true; S.kills++;
+    z.dead = true; S.kills++; z.y0 = z.g.position.y;
+    if(dir && !z.kx){ z.kx = dir.x*2.2; z.kz = dir.z*2.2; }
+    if(z.rig && dir){ const f = dir.x*Math.sin(z.g.rotation.y) + dir.z*Math.cos(z.g.rotation.y); z.rig.die = f < 0 ? 'DeathBack' : 'DeathFront'; }
     const pts = z.cfg.score + (head ? 50 : 0); S.score += pts; if(head) S.heads++;
     feed(`${z.cfg.name} +${pts}${head ? ' · tembak kepala' : ''}`, head ? 'hs' : '');
-    showHit(true); sfx.kill(); dropPickup(z.pos);
-  } else { showHit(false); sfx.hit(); z.atkCd = Math.max(z.atkCd, .15); }
+    showHit(true); if(head) sfx.head(); sfx.kill(); dropPickup(z.pos);
+    if(S.toSpawn === 0 && aliveCount() === 0) S.slowmo = .9;   // gerak lambat untuk korban terakhir gelombang
+  } else { showHit(false); if(head) sfx.head(); else sfx.hit(); z.atkCd = Math.max(z.atkCd, .15); }
 }
+function hurtPlayer(d, x, z){
+  if(S.state !== 'playing') return; S.hp -= d; S.hurt = .6; sfx.hurt(); shake(.3 + d*.012); hurtFrom(x, z); FX.blood(_p.set(S.pos.x, S.pos.y+1.3, S.pos.z), 5, null, .7);
+  if(S.hp <= 0){ S.hp = 0; gameOver(); }
+}
+const dirs = [];   // penanda arah serangan di sekitar bidikan
+function hurtFrom(x, z){ const e = document.createElement('i'); e.className = 'from'; $('hud').appendChild(e); dirs.push({e, x, z, t:1.3}); }
 
 /* ---------- loop ---------- */
 const clock = new THREE.Clock();
@@ -2178,8 +2010,9 @@ function update(dt){
   S.vy -= GRAVITY*dt; S.pos.y += S.vy*dt;
   collidePlayer(S.pos, .32, S.pos.y);
   const floor = floorAt(S.pos.x, S.pos.z, .2, S.pos.y);
+  if(S.grounded && S.vy <= 0 && S.pos.y - floor < .2 && S.pos.y > floor) S.pos.y = floor;   // turun dari trotoar tanpa 'jatuh'
   if(S.pos.y <= floor){
-    if(!S.grounded && S.vy < -5){ sfx.land(); S.landT = .18; }
+    if(!S.grounded && S.vy < -5){ sfx.land(); S.landT = .18; shake(.14); if(G.U.uWet.value) FX.water(_p.set(S.pos.x,floor+.03,S.pos.z), 14, 1); }
     S.pos.y = floor; S.vy = 0; S.grounded = true;
   } else if(S.pos.y > floor + .02) S.grounded = false;
   player.position.copy(S.pos); player.rotation.y = S.yaw;
@@ -2188,6 +2021,7 @@ function update(dt){
   const sw = Math.sin(S.walk)*Math.min(1,v/3)*.7;
   if(S.grounded){ pLegL.rotation.x = sw; pLegR.rotation.x = -sw; }
   else { pLegL.rotation.x = lerp(pLegL.rotation.x, -.7, dt*12); pLegR.rotation.x = lerp(pLegR.rotation.x, .35, dt*12); }
+  if(v > .8){ S.stepD = (S.stepD||0) + v*dt; const L = v > 6 ? 1.7 : 1.05; if(S.stepD > L){ S.stepD -= L; const wet = G.U.uWet.value > 0; sfx.step(v > 6, wet); if(wet) FX.water(_p.set(S.pos.x+rand(-.15,.15), S.pos.y+.02, S.pos.z+rand(-.15,.15)), v > 6 ? 7 : 3, v > 6 ? .8 : .45); } }
   S.landT = Math.max(0, (S.landT||0) - dt);
   torso.position.y = Math.abs(Math.cos(S.walk))*.04*Math.min(1,v/3) - S.landT*.4;
   head.rotation.x = S.pitch*.35;
@@ -2204,14 +2038,12 @@ function update(dt){
   else if((w.auto ? firing : trigger) && S.fireCd <= 0 && !canSprint) shoot();
   // animasi ganti senjata & pompa shotgun
   const ga = gunAnchor(), rl = S.reload > 0 ? Math.sin(clamp(1 - S.reload/w.reload, 0, 1)*Math.PI) : 0;
-  gun.position.set(ga[0], ga[1] - Math.max(0, S.switchT)*.7, ga[2]);
+  S.kick = Math.max(0, (S.kick||0) - dt*9); gun.position.set(ga[0], ga[1] - Math.max(0, S.switchT)*.7, ga[2] + S.kick*.07);
   gun.rotation.z = 0;
   if(HERO.on && rl > 0){ const k = Math.min(1, rl*1.8); gun.rotation.x += .22*k; gun.rotation.z = -.3*k; gun.position.y -= .05*k; }
   gun.rotation.x -= Math.max(0, S.switchT)*2;
   const pump = gunModels[2].userData.extra.pump;
   if(pump) pump.position.z = -.6 + (S.wpn === 2 && S.fireCd > .25 && S.fireCd < .6 ? .14 : 0);
-  if(flashT > 0){ flashT -= dt; flashMesh.visible = true; flashMesh.scale.setScalar(rand(.7,1.3)); flashLight.intensity = 3; }
-  else { flashMesh.visible = false; flashLight.intensity = 0; }
 
   updateHero(dt, 'play', canSprint);
 
@@ -2219,12 +2051,12 @@ function update(dt){
   if(!S.between && S.toSpawn === 0 && aliveCount() === 0){
     S.between = true;
     if(S.wave === FINAL_WAVE && !S.endless){ victory(); return; }
-    if(S.wave % 2 === 0){   // setiap 2 gelombang: pindah area
+    if(S.wave >= S.areaEnd){   // jatah gelombang area ini habis: pindah area
       S.intermission = 8.5; S.swapPhase = 1;
       banner('GELOMBANG ' + S.wave + ' SELESAI', 'Evakuasi ke area berikutnya…', 2.4);
     } else {
       S.intermission = 6;
-      banner('GELOMBANG ' + S.wave + ' SELESAI', 'Darah +15 · cari posisi', 3); S.hp = Math.min(100, S.hp + 15);
+      banner('GELOMBANG ' + S.wave + ' SELESAI', 'Darah +15 · cari posisi', 3); sfx.clear(); S.hp = Math.min(100, S.hp + 15);
     }
   }
   if(S.between){
@@ -2236,7 +2068,7 @@ function update(dt){
   }
   if(S.toSpawn > 0){
     S.spawnCd -= dt;
-    if(S.spawnCd <= 0 && aliveCount() < 18 + S.wave){ if(spawnZombie()) S.toSpawn--; S.spawnCd = Math.max(.35, 1.4 - S.wave*.1); }
+    if(S.spawnCd <= 0 && aliveCount() < 18 + danger()){ if(spawnZombie()) S.toSpawn--; S.spawnCd = Math.max(.35, 1.4 - danger()*.1); }
   }
 
   // ---- flow field: hitung ulang saat pemain pindah sel ----
@@ -2249,9 +2081,13 @@ function update(dt){
     const z = zombies[i];
     if(z.dead){
       z.deadT += dt;
-      z.g.rotation.x = lerp(z.g.rotation.x, -Math.PI/2, Math.min(1, dt*7));
-      if(z.deadT > 2.5) z.g.position.y -= dt*.6;
-      if(z.deadT > 4){ scene.remove(z.g); z.mats.forEach(m=>m.dispose()); zombies.splice(i,1); }
+      if(z.rig){ animZombie(z, dt, 0); z.g.rotation.z = lerp(z.g.rotation.z, 0, Math.min(1, dt*8)); }
+      else z.g.rotation.x = lerp(z.g.rotation.x, -Math.PI/2, Math.min(1, dt*7));
+      if(z.deadT < .9){ z.g.position.x += (z.kx||0)*dt; z.g.position.z += (z.kz||0)*dt; const f = Math.exp(-dt*5); z.kx = (z.kx||0)*f; z.kz = (z.kz||0)*f; collideCircle(z.g.position, z.r*.8); }
+      if(!z.pool && z.deadT > .7){ z.pool = true; bloodAt(z.g.position.x, z.g.position.z, z.type === 'tank' ? 2.6 : rand(1.3,1.9), 3.5); if(G.U.uWet.value) FX.water(_p.copy(z.g.position).setY(z.g.position.y+.05), 10, .9); }
+      const gone = zombies.length > 34 ? 3.5 : 11;   // mayat bertahan lebih lama selama jumlahnya wajar
+      if(z.deadT > gone) z.g.position.y -= dt*.35;
+      if(z.deadT > gone+1.6){ scene.remove(z.g); z.mats.forEach(m=>m.dispose()); zombies.splice(i,1); }
       continue;
     }
     const dx = S.pos.x - z.pos.x, dz = S.pos.z - z.pos.z, dist = Math.hypot(dx,dz);
@@ -2272,11 +2108,11 @@ function update(dt){
       const ox = z.pos.x - o.pos.x, oz = z.pos.z - o.pos.z, d2 = ox*ox+oz*oz, rr = z.r + o.r + .1;
       if(d2 < rr*rr && d2 > 1e-6){ const d = Math.sqrt(d2); sepX += ox/d*(rr-d); sepZ += oz/d*(rr-d); } }
     const reach = z.r + .55 + .2*z.cfg.scale;
-    let spd = z.speed;
+    let spd = z.speed; if(z.slowT > 0){ z.slowT -= dt; spd *= .35; }
     if(z.atk > 0) spd *= .2;
     const ox0 = z.pos.x, oz0 = z.pos.z;
     if(dist > reach){ z.pos.x += dirX*spd*dt; z.pos.z += dirZ*spd*dt; }
-    z.pos.x += sepX*.6; z.pos.z += sepZ*.6;
+    z.pos.x += sepX*.6 + (z.kx||0)*dt; z.pos.z += sepZ*.6 + (z.kz||0)*dt; if(z.kx || z.kz){ const f = Math.exp(-dt*7); z.kx *= f; z.kz *= f; }
     collideCircle(z.pos, z.r);
     // deteksi tersangkut: ingin jalan tapi hampir tidak berpindah
     if(dist > reach + .5 && z.atk <= 0){
@@ -2284,7 +2120,7 @@ function update(dt){
       if(moved < spd*dt*.3) z.stuckT += dt; else z.stuckT = Math.max(0, z.stuckT - dt*2);
       if(z.stuckT > .6 && z.unstick <= 0){ z.unstick = rand(.4,.8); z.side = Math.random() < .5 ? 1 : -1; z.stuckT = 0; }
     }
-    z.g.position.set(z.pos.x, 0, z.pos.z);
+    z.g.position.set(z.pos.x, lerp(z.g.position.y, groundY(z.pos.x, z.pos.z), Math.min(1, dt*14)), z.pos.z);
     const targetRot = dist > 3 ? Math.atan2(dirX, dirZ) : Math.atan2(dx, dz);
     let dr = targetRot - z.g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr));
     z.g.rotation.y += dr*Math.min(1, dt*8);
@@ -2293,78 +2129,81 @@ function update(dt){
     const s = Math.sin(z.phase);
     z.legL.rotation.x = s*.6; z.legR.rotation.x = -s*.6;
     z.head.rotation.z = Math.sin(z.phase*.5)*.15;
-    z.g.rotation.z = Math.sin(z.phase*.5)*(z.type==='runner'?.04:.08);
+    z.g.rotation.z = z.rig ? 0 : Math.sin(z.phase*.5)*(z.type==='runner'?.04:.08);
     let armX = -Math.PI/2 + s*.15;
     // serangan
     z.atkCd -= dt;
     // pemain berdiri di atas rintangan: zombie meraih ke atas, jangkauan lebih jauh
     const reachAtk = reach + (S.grounded && S.pos.y > .3 ? .9 : 0);
-    if(dist <= reachAtk + .15 && z.atkCd <= 0 && z.atk <= 0){ z.atk = .45; }
+    if(dist <= reachAtk + .15 && z.atkCd <= 0 && z.atk <= 0){ z.atk = .45; sfx.swing(z.pos.x, z.pos.z); if(Math.random() < .5) sfx.groan(z.pos.x, z.pos.z, z.type === 'tank', true); }
     if(z.atk > 0){
       const prev = z.atk; z.atk -= dt;
       const t = 1 - z.atk/.45;
       armX = -Math.PI/2 - Math.sin(t*Math.PI)*.9 + .4;
       const dodged = !S.grounded && S.pos.y > .7;   // lompat tepat waktu = pukulan meleset
       if(prev > .2 && z.atk <= .2 && dist <= reachAtk + .5 && !dodged){
-        S.hp -= z.cfg.dmg; S.hurt = .6; sfx.hurt();
-        S.vel.x += dirX*4; S.vel.z += dirZ*4;
-        if(S.hp <= 0){ S.hp = 0; gameOver(); }
+        S.vel.x += dirX*4; S.vel.z += dirZ*4; hurtPlayer(z.cfg.dmg, z.pos.x, z.pos.z);
       }
       if(z.atk <= 0) z.atkCd = z.type==='runner' ? .7 : 1.1;
     }
     z.armL.rotation.x = armX; z.armR.rotation.x = armX + Math.sin(z.phase+1)*.1;
+    if(z.rig) animZombie(z, dt, Math.min(spd*1.2, Math.hypot(z.pos.x-ox0, z.pos.z-oz0)/Math.max(dt, .001)));
     // flash saat kena
-    if(z.flash > 0){ z.flash -= dt; z.mats[0].emissive.setHex(0x661111); z.mats[1].emissive.setHex(0x661111); }
+    if(z.flash > 0){ z.flash -= dt; z.mats[0].emissive.setHex(0x2a0a08); z.mats[1].emissive.setHex(0x2a0a08); }
     else { z.mats[0].emissive.setHex(0); z.mats[1].emissive.setHex(0); }
-    z.groanT -= dt; if(z.groanT <= 0){ z.groanT = rand(4,10); if(dist < 18) sfx.groan(); }
+    z.groanT -= dt; if(z.groanT <= 0){ z.groanT = rand(4,10); if(dist < 26) sfx.groan(z.pos.x, z.pos.z, z.type === 'tank'); }
   }
 
   // ---- pickup ----
   for(let i=pickups.length-1;i>=0;i--){
     const p = pickups[i]; p.t += dt;
-    p.g.rotation.y += dt*1.8; p.g.position.y = .45 + Math.sin(p.t*3)*.08;
+    p.g.rotation.y += dt*1.8; p.g.position.y = p.y + .45 + Math.sin(p.t*3)*.08;
     if(S.pos.y < 1 && Math.hypot(p.g.position.x-S.pos.x, p.g.position.z-S.pos.z) < 1.3){
       if(p.type === 'ammo'){ S.inv[1].reserve += 30; S.inv[2].reserve += 8; feed('+30 peluru AK · +8 shotgun'); }
       else { if(S.hp >= 100) continue; S.hp = Math.min(100, S.hp + 35); feed('+35 darah'); }
-      sfx.pickup(); scene.remove(p.g); pickups.splice(i,1);
-    } else if(p.t > 30){ scene.remove(p.g); pickups.splice(i,1); }
+      sfx.pickup(); scene.remove(p.g); G.removeLight(p.l); pickups.splice(i,1);
+    } else if(p.t > 30){ scene.remove(p.g); G.removeLight(p.l); pickups.splice(i,1); }
   }
 
   S.hurt = Math.max(0, S.hurt - dt);
 }
 
-function updateEffects(dt){
-  for(let i=particles.length-1;i>=0;i--){
-    const p = particles[i]; p.life -= dt; p.v.y -= 12*dt; p.m.position.addScaledVector(p.v, dt);
-    if(p.m.position.y < .03){ p.m.position.y = .03; p.v.set(0,0,0); }
-    if(p.life <= 0){ scene.remove(p.m); particles.splice(i,1); }
-  }
-  for(let i=tracers.length-1;i>=0;i--){
-    const t = tracers[i]; t.life -= dt; t.l.material.opacity = Math.max(0, t.life/.06);
-    if(t.life <= 0){ scene.remove(t.l); t.l.geometry.dispose(); t.l.material.dispose(); tracers.splice(i,1); }
-  }
+let boltT = 6, boltN = 0;
+function updateEffects(dt, t){
+  G.updateFX(dt); G.updateLights(dt, S.state === 'playing' ? S.pos : camera.position); if(levelIdx === 0) K.update(G.U.uT.value, dt, camera.position);
+  for(const o of [bloodD]) for(let i=o.grow.length-1;i>=0;i--){ const d = o.grow[i]; d.t += dt; const k = Math.min(1, d.t/d.slow); o.set(d, .15+.85*(1-Math.pow(1-k,3))); if(k >= 1) o.grow.splice(i,1); }
+  for(let i=casings.length-1;i>=0;i--){ const c = casings[i], p = c.m.position; c.t += dt; if(c.b < 3){ c.v.y -= 11*dt; p.addScaledVector(c.v, dt); c.m.rotation.x += c.w*dt; c.m.rotation.z += c.w*.7*dt; const f = groundY(p.x,p.z)+.01; if(p.y < f){ p.y = f; if(!c.b) sfx.casing(p.x,p.z); c.b++; c.v.multiplyScalar(.4); c.v.y = Math.abs(c.v.y); if(c.b >= 3) c.m.rotation.set(Math.PI/2,0,c.w); } } if(c.t > 9){ scene.remove(c.m); casings.splice(i,1); } }
+  // petir: kilat ganda, lalu guntur menyusul
+  const L = LEVELS[levelIdx], F = G.U.uFlash; if(L.rain){ boltT -= dt; if(boltT <= 0){ boltN = 1; boltT = rand(9,21); G.skyU.uFD.value.set(rand(-1,1),rand(.25,.6),rand(-1,1)).normalize(); moon.userData.k = rand(.5,1); if(S.state === 'playing' || S.state === 'menu') sfx.thunder(moon.userData.k); } }
+  if(boltN > 0){ boltN = Math.max(0, boltN - dt*1.7); const x = 1-boltN; F.value = (x < .12 ? 1 : x < .2 ? .15 : x < .34 ? .85 : Math.pow(boltN/.66,2.4)*.6)*(moon.userData.k||1)*(CALM ? .25 : 1); } else F.value = 0;
+  moon.intensity = L.mi + F.value*3.4; hemi.intensity = L.hi*1.6*(1+F.value*1.6);
+  const c = S.state === 'menu' ? S0 : S.pos, g = 68/moon.shadow.mapSize.x*4, mx = Math.round(c.x/g)*g, mz = Math.round(c.z/g)*g; moon.target.position.set(mx,0,mz); moon.position.set(mx-30,50,mz+20);
+  torch.getWorldPosition(G.U.uTP.value); torch.target.getWorldPosition(_p).sub(G.U.uTP.value).normalize(); G.U.uTD.value.copy(_p);
 }
+const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 function updateCamera(dt){
   const cp = Math.cos(S.pitch);
   fwd.set(-Math.sin(S.yaw)*cp, Math.sin(S.pitch), -Math.cos(S.yaw)*cp);
   right.set(Math.cos(S.yaw), 0, -Math.sin(S.yaw));
   S.camY = lerp(S.camY ?? S.pos.y, S.pos.y, Math.min(1, dt*14));   // kamera ikut naik, sedikit diredam
-  const pivot = tmpV.set(S.pos.x, 1.5 + S.camY, S.pos.z);
-  const dist = lerp(3.3, 1.6, S.ads), side = lerp(.7, .55, S.ads);
+  const pivot = tmpV.set(S.pos.x, 1.52 + S.camY, S.pos.z);
+  const dist = lerp(2.75, 1.35, S.ads), side = lerp(.72, .52, S.ads);
   const desired = new THREE.Vector3().copy(pivot).addScaledVector(fwd, -dist).addScaledVector(right, side).addScaledVector(up, .2);
   // tarik kamera jika terhalang rintangan
   const toCam = desired.clone().sub(pivot); const len = toCam.length(); toCam.divideScalar(len);
   camRay.set(pivot, toCam); camRay.far = len;
   const h = camRay.intersectObjects(solidMeshes, false);
   if(h.length) desired.copy(pivot).addScaledVector(toCam, Math.max(.4, h[0].distance - .25));
-  if(desired.y < .3) desired.y = .3;
+  if(desired.y < .35) desired.y = .35;
   camera.position.copy(desired);
   camDistNow = camera.position.distanceTo(pivot);
   camera.lookAt(tmpV2.copy(camera.position).add(fwd));
   const fov = lerp(70, 48, S.ads) + (keys.ShiftLeft && S.stamina > 2 && !aiming ? 4 : 0);
   if(Math.abs(camera.fov - fov) > .05){ camera.fov = lerp(camera.fov, fov, Math.min(1, dt*12)); camera.updateProjectionMatrix(); }
-  if(S.hurt > 0){ camera.position.x += rand(-.04,.04)*S.hurt; camera.position.y += rand(-.04,.04)*S.hurt; }
+  // guncangan (trauma) + ayunan langkah
+  S.trauma = Math.max(0, (S.trauma||0) - dt*1.7); const q = S.trauma*S.trauma*(CALM ? .25 : 1), T0 = G.U.uT.value*31, v = S.grounded ? Math.hypot(S.vel.x,S.vel.z) : 0, bob = (1-S.ads*.8)*Math.min(1,v/6);
+  camera.rotateZ(q*.07*Math.sin(T0*1.1) + Math.sin(S.walk*.5)*.0035*bob - (S.vel.x*Math.cos(S.yaw)-S.vel.z*Math.sin(S.yaw))*.0012); camera.rotateX(q*.05*Math.sin(T0*1.37+2)); camera.rotateY(q*.05*Math.sin(T0*.93+5)); camera.position.y += Math.abs(Math.sin(S.walk*.5))*.022*bob;
 }
 
 function updateHudFx(dt){
@@ -2377,23 +2216,40 @@ function updateHudFx(dt){
   hud.vig.style.opacity = Math.max(S.hurt*1.2, S.hp < 35 ? (.25 + Math.sin(performance.now()/250)*.1) : 0);
   hud.adsVig.style.opacity = S.ads;
   bannerT = Math.max(0, bannerT - dt); hud.banner.style.opacity = bannerT > 0 ? Math.min(1, bannerT*2) : 0;
+  const cu = G.comp; cu.uHurt.value = S.hurt; cu.uLow.value = S.state === 'over' ? 1 : clamp((30-S.hp)/30, 0, 1)*.8;
+  for(let i=dirs.length-1;i>=0;i--){ const d = dirs[i]; d.t -= dt; if(d.t <= 0){ d.e.remove(); dirs.splice(i,1); continue; } const a = Math.atan2(d.x-S.pos.x, d.z-S.pos.z) - S.yaw + Math.PI; d.e.style.transform = `rotate(${-a}rad)`; d.e.style.opacity = Math.min(1, d.t); }
   updateHud();
 }
 
 // kamera menu: orbit pelan
 let menuT = 0;
-function menuCamera(dt){
-  menuT += dt*.08;
-  camera.position.set(Math.cos(menuT)*9.5, 8.5, Math.sin(menuT)*9.5);
-  camera.lookAt(0,.5,0);
+function menuCamera(dt){   // rendah di jalan, tokoh di kanan, papan karantina di kejauhan
+  menuT += dt; const a = Math.sin(menuT*.11), n = innerWidth < innerHeight*1.2;
+  camera.position.set(-1.55 + a*.45, .95 + Math.sin(menuT*.17)*.12, 3.5 - Math.cos(menuT*.09)*.3); camera.lookAt(n ? -.2 : -2.0 + a*.3, 1.95, -6);
+  if(camera.fov !== 55){ camera.fov = 55; camera.updateProjectionMatrix(); }
 }
-// beberapa zombie hiasan untuk layar menu
-S.wave = 1;
-for(let i=0;i<5;i++){ const a = i/5*Math.PI*2; const z = makeZombie(i===2?'tank':(i%2?'runner':'walker'), Math.cos(a)*6, Math.sin(a)*6); z.speed = 0; }
-S.wave = 0;
+function menuScene(){
+  clearTransient(); S.wave = 1; S.pos.set(.55,0,.4); S.yaw = -.12; S.pitch = .02; player.position.copy(S.pos); player.rotation.y = S.yaw; gun.rotation.set(0,0,0);
+  for(const [t,x,z] of [['walker',-2.6,-7.4],['walker',.4,-10.5],['tank',-5,-13],['runner',2.4,-8.6],['walker',-1.2,-15],['walker',4.2,-17]]){ const q = makeZombie(t, x, z); q.speed = 0; }
+  S.wave = 0;
+}
+menuScene();
+/* ---------- pengaturan grafis ---------- */
+G.onQuality = q => {
+  torch.castShadow = !!q.torch; if(moon.shadow.mapSize.x !== q.moon){ moon.shadow.mapSize.set(q.moon,q.moon); if(moon.shadow.map){ moon.shadow.map.dispose(); moon.shadow.map = null; } }
+  for(const el of document.querySelectorAll('.gfx')){ for(const b of el.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.g === G.mode); el.querySelector('output').textContent = G.mode === 'auto' ? 'Sekarang: ' + q.n : ''; }
+};
+let gfx = 'auto'; try{ gfx = localStorage.getItem('zm_gfx') || 'auto'; }catch(e){}
+for(const el of document.querySelectorAll('.gfx')) el.addEventListener('click', e => { const g = e.target.dataset.g; if(!g) return; G.setMode(g); try{ localStorage.setItem('zm_gfx', g); }catch(x){} });
+const applyEnv = () => scene.traverse(o => { const m = o.material; if(m && m.isMeshStandardMaterial && !m.userData.wet) m.envMapIntensity = LEVELS[levelIdx].env; });
+G.setMode(['auto','tinggi','sedang','rendah'].includes(gfx) ? gfx : 'auto'); applyEnv(); resize();
 
-function frame(){
-  const dt = Math.min(clock.getDelta(), .05);
+let lastF = 0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const raw = clock.getDelta(); let dt = Math.min(raw, .05);
+  if(S.state === 'playing' && !document.hidden) G.watch(raw*1000);
+  if(S.slowmo > 0 && S.state === 'playing'){ S.slowmo -= dt; dt *= .3; }
   const pl = S.state === 'playing';
   if(pl !== lastPl){ lastPl = pl; touchEl.classList.toggle('on', pl); if(!pl) resetTouch(); }
   if(S.state === 'playing'){ update(dt); updateCamera(dt); updateHudFx(dt); }
@@ -2403,12 +2259,12 @@ function frame(){
     menuCamera(dt);
     if(HERO.on){ gun.position.set(...gunAnchor()); updateHero(dt, 'menu'); }
     for(const z of zombies){ z.phase += dt*2; const s = Math.sin(z.phase); z.legL.rotation.x = s*.3; z.legR.rotation.x = -s*.3;
-      z.armL.rotation.x = z.armR.rotation.x = -Math.PI/2 + s*.12; z.g.rotation.y = Math.atan2(-z.pos.x,-z.pos.z); }
+      z.armL.rotation.x = z.armR.rotation.x = -Math.PI/2 + s*.12; z.g.rotation.y = Math.atan2(S.pos.x-z.pos.x, S.pos.z-z.pos.z); if(z.rig) animZombie(z, dt, 0); }
   }
-  updateFireworks(dt);
-  updateEffects(dt);
-  renderer.render(scene, camera);
-  requestAnimationFrame(frame);
+  if(S.state !== 'paused'){ updateFireworks(dt); updateEffects(dt); }
+  const n = S.state === 'playing' && !S.between ? clamp(.35 + aliveCount()*.035 + (S.hp < 40 ? .2 : 0), 0, 1) : .08;
+  AU.update(raw, n, LEVELS[levelIdx].rain ? 1 : .12, S.hp, S.state === 'playing');
+  if(S.state !== 'paused' || now - lastF > 250){ lastF = now; G.render(); }
 }
 showCard('menuCard');
 requestAnimationFrame(frame);
